@@ -43,22 +43,22 @@ It's tedious to have to use the monitor, keyboard, and mouse to interact with th
   * Click `Set Locale...` and choose your country.
   * Click `Set Timezone...` and choose your timezone.
   * Click `WiFi Country...` and choose your country.
-1. Click `OK` to save all of your configuration changes. 
+7. Click `OK` to save all of your configuration changes. 
   * At this point, the Raspberry Pi will ask you to `reboot` and you should accept and reboot. 
-1. When the Raspberry Pi finishes rebooting, click on the interface icon on the top-right of the screen. 
+8. When the Raspberry Pi finishes rebooting, click on the interface icon on the top-right of the screen. 
   * Select your wifi network and enter your password. Hit `OK`. 
-1. Click on the blue globe icon on the top-left of the screen to launch an internet browser. 
+9. Click on the blue globe icon on the top-left of the screen to launch an internet browser. 
   * Validate that you have an internet connection via http://fast.com or your favorite website. 
-1. Validate that you can control the RasPi from your own laptop.  
+10. Validate that you can control the RasPi from your own laptop.  
   * On your computer, open iTerm or your favorite terminal. 
   * In the terminal, type `ssh pi@sueño.local` where instead of `sueño` you put in your unique Hub name.
   * Enter the password you defined for your Hub.
   * Type `ls` to list all of the contents of the root directory of the Raspberry Pi.  You'll see a bunch of folders.
   * Go back to the Raspberry Pi, open a terminal, and type `ls`. You should see the same bunch of folders.  
-1. Whether you see the same folders determines that the validation worked or failed:
+11. Whether you see the same folders determines that the validation worked or failed:
   * If it worked, congrats! :tada: *The Raspberry Pi is on your local wifi network.* You can now control the RasPi via SSH from your computer.  Disconnect the monitor, mouse, and keyboard from the RasPi. Feel free to unplug the RasPi and move it to whatever location is most convenient for you -- just be sure to plug it back in to power. As long as it's powered on and within range of wifi, you can SSH in.
   * If it failed, there are a few steps you can take to debug. (1) Ensure that your Raspberry Pi and laptop are on the same wifi network. (2) Ensure that the wifi network allows devices to see each other -- gome guest wifi networks prevent this for security purposes. 
-1. The final step is updating all of the Raspberry Pi software to the latest versions.  Through the terminal type: `sudo apt-get update` and then `sudo apt-get upgrade -y`. The `update` is like `git fetch` because it checks for differences, but doesn't actually download lots of data. The `upgrage` is like `git pull` because it downloads all of the data you need
+12. The final step is updating all of the Raspberry Pi software to the latest versions.  Through the terminal type: `sudo apt-get update` and then `sudo apt-get upgrade -y`. The `update` is like `git fetch` because it checks for differences, but doesn't actually download lots of data. The `upgrage` is like `git pull` because it downloads all of the data you need
   
 
 #### If you prefer the command line
