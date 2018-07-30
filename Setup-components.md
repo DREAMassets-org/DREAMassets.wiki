@@ -32,14 +32,14 @@ It's tedious to have to use the monitor, keyboard, and mouse to interact with th
 
 #### If you prefer the GUI
 1. Click on the Raspberry button on the top left of the screen to reveal a drop-down menu.
-1. Click on `Preferences`.
-1. Click on `Raspberry Pi Configuration`.
-1. Under the `System` tab: 
+2. Click on `Preferences`.
+3. Click on `Raspberry Pi Configuration`.
+4. Under the `System` tab: 
   * Click `Change Password` and put a unique **Hub password**.
   * Click `Hostname` and put a unique name, which we call the **Hub name**. Throughout this project we use `sueño` as our Hub name; your Hub name should be unique. 
-1. Select the `Interfaces` tab:
+5. Select the `Interfaces` tab:
   * Click `Enable` for SSH.
-2. Select the `Localisation` tab:
+6. Select the `Localisation` tab:
   * Click `Set Locale...` and choose your country.
   * Click `Set Timezone...` and choose your timezone.
   * Click `WiFi Country...` and choose your country.
