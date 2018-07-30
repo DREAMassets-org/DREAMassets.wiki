@@ -7,11 +7,11 @@ The **DREAM assets** project has the following components:
 
 You'll need to order the hardware and set it up as follows.
 
-## Tags: [Fujitsu beacons](https://www.mouser.com/ProductDetail/Fujitsu/FWM8BLZ02A-109047?qs=sGAEpiMZZMsGelYiB%252bjhZky9uOZH0fZr11QXFG%252bVNAHuHZgXLcClmQ%3d%3d) 
+## Tags 
 Insert the battery and turn on the Tag. You can verify that the Tag is working by making the red LED indicator light blink.
 
-## Hubs: [Raspberry Pi by Canakit](https://www.amazon.com/CanaKit-Raspberry-Ultimate-Starter-Clear/dp/B07BC567TW/)
+## Hubs
 
 
-## Cloud: [Google Cloud](https://cloud.google.com/)
-Sign up for their free account and try a few tutorials for data storage to get a feel for Google Cloud.  
+## Cloud 
+Sign up for Google's free trial and try a few tutorials for data storage to get a feel for Google Cloud.  
