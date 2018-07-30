@@ -1,4 +1,4 @@
-# Here's how to set up the components of your DREAM project 
+## Here's how to set up the components of your DREAM project 
 
 The **DREAM assets** project has the following components:
 * Tags: [Fujitsu beacons](https://www.mouser.com/ProductDetail/Fujitsu/FWM8BLZ02A-109047?qs=sGAEpiMZZMsGelYiB%252bjhZky9uOZH0fZr11QXFG%252bVNAHuHZgXLcClmQ%3d%3d) 
