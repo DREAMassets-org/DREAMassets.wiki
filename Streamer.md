@@ -1,4 +1,4 @@
-## This page details how to install and operate **Streamer**.
+## How to install and operate Streamer
 
 The purpose of **Streamer** is to send data from Fujitsu BLE beacon **Tags** via a **Hub** (Raspberry Pi) to the **Cloud** (Google Cloud Storage). 
 
@@ -19,7 +19,6 @@ sudo apt-get install screen -y
 
 
 Get the [Bluez](http://www.bluez.org/) package that allows the Raspberry Pi to access its Bluetooth components. Bluez provides the commands `hcitool` and `hcidump` which are the main tools we use to interact with Bluetooth.  
-
 ```
 sudo apt-get install bluez bluez-hcidump -y
 ```
@@ -55,25 +54,20 @@ This command returns a spew of data coming out of the `hcidump` terminal. This i
 ```
 Congrats! :tada: You've validated your ability to stream BLE advertising packets.
 
-## Pulling the github repo to the Raspberry Pi
+## Pull and set up the code for DREAM 
 
-First you need to setup some ssh keys so that Github will be happy with your connection.  On your Pi
-
-```
-ssh-keygen
-```
-
-It will ask for a filename/directory to save this key.  Leave it as default.
-It will also ask for a passphrase.  I've been using the same as the `pi` user's password.
-
-Once that is setup you can clone the repository like so
+In the root directory of your RasPi, clone the git the repository:
 
 ```
-git clone https://github.com/DREAMassets/ble_sniffing.git
+git clone https://github.com/DREAMassets-org/DREAMassets.git
 ```
 
-At this point you'll have a directory called `ble_sniffing` with the contents of the github repo.  Follow
-the instructions below on using the scanner and parser scripts.
+At this point you'll have a directory called `DREAMassets/` with the contents of the github repo. The files in the `/bin/` folder are executable binaries; the binaries rely upon the files in the `/lib/` and `/secrets/` folders. Here's how the binaries work:  
+* **Scanner** is a unix bash script, `tag_scanner.sh`, that runs Bluez commands `hcitool` and `hcidump`. For each BLE advertising packet Scanner outputs a JSON with a `timestamp` and `data packet`.  Scanner outputs data to Parser.  
+* **Parser** is a ruby script, `packet_parser.rb`, that parses, bundles, and sends data to the cloud. Parser gets input data from Scanner.  
+* **Configurator** is a ruby script, `configurator.rb` that enables you (the user) to identify a Tag ID, e.g., `D5:BB:5C:B3:0C:1C`. Configurator is a stand alone script, separate from Scanner and Parser.  
+
+
 
 ## Scanner
 
