@@ -58,7 +58,7 @@ It's tedious to have to use the monitor, keyboard, and mouse to interact with th
 11. Whether you see the same folders determines that the validation worked or failed:
   * If it worked, congrats! :tada: *The Raspberry Pi is on your local wifi network.* You can now control the RasPi via SSH from your computer.  Disconnect the monitor, mouse, and keyboard from the RasPi. Feel free to unplug the RasPi and move it to whatever location is most convenient for you -- just be sure to plug it back in to power. As long as it's powered on and within range of wifi, you can SSH in.
   * If it failed, there are a few steps you can take to debug. (1) Ensure that your Raspberry Pi and laptop are on the same wifi network. (2) Ensure that the wifi network allows devices to see each other -- gome guest wifi networks prevent this for security purposes. 
-12. The final step is updating all of the Raspberry Pi software to the latest versions.  Through the terminal type: `sudo apt-get update` and then `sudo apt-get upgrade -y`. The `update` is like `git fetch` because it checks for differences, but doesn't actually download lots of data. The `upgrage` is like `git pull` because it downloads all of the data you need
+12. The final step is updating all of the Raspberry Pi software to the latest versions.  Through the terminal type: `sudo apt-get update` and then `sudo apt-get upgrade -y`. The `update` is like `git fetch` because it checks for differences, but doesn't actually download lots of data. The `upgrage` is like `git pull` because it downloads all of the data you need. This takes a while. :coffee: 
   
 
 #### If you prefer the command line
