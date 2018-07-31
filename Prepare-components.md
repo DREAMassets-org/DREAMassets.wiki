@@ -62,12 +62,19 @@ It's tedious to have to use the monitor, keyboard, and mouse to interact with th
 1. Sign up for the free trial of Google Cloud https://cloud.google.com/ 
 2. Validate your ability to store files in Google Cloud Storage by doing the quickstart tutorial:  
 https://console.cloud.google.com/getting-started?tutorial=storage_quickstart  
-3. In your browser, create a project in Google Cloud with the name `DREAM-assets`, where we'll store data. Note the subtle difference between the Project Name and the Project ID, which will be `dream-assets`. When you personalize the code for the DREAM project, you'll use the ID not the name. 
-4. Create a **Service Account** for your Raspberry Pi. For reference, here's [Google's overview](https://cloud.google.com/storage/docs/authentication#service_accounts). On that page, follow the steps for Ruby
+3. In your browser, create a project in Google Cloud with the name `DREAM-assets`, where you'll store data. Note the subtle difference between the Project Name and the Project ID, `dream-assets`. When you personalize the code for the DREAM project, you'll use the ID not the name. 
+4. Follow [Google's instructions](https://cloud.google.com/storage/docs/authentication#service_accounts) to create **Service account credentials
+** in JSON format for your Raspberry Pi. (Google's provides instructions for many types of authentication, which we don't use in the DREAM Project -- just scroll down to `Service account credentials`.) 
+  * For the `Service account name` enter `dream-rpi-to-cloud`.
+  * For the `Project role` select `Storage` -> `Storage Admin`. 
+  * For the `Cloud Storage Role` select `Admin`. 
+  * Click on `Furnish a new private key` and select `JSON`.
+  * Click on `SAVE`. *Google will automatically download a JSON file to your laptop with the key for your Raspberry Pi.*
 
-follow steps in: 
-https://cloud.google.com/storage/docs/authentication#storage-authentication-ruby
+---- left off here. 12.15pm
 
+
+For reference, here's . 
 when you create your service key
 https://console.cloud.google.com/apis/credentials/serviceaccountkey?project=dream-assets
 
