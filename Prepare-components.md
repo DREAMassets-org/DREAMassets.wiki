@@ -75,8 +75,8 @@ Google will automatically download a JSON file (e.g., `DREAM-assets-eeff1d550add
 {
   "type": "service_account",
   "project_id": "dream-assets-project",
-  "private_key_id": "ee0a1d050addb888c497a1ba2ccbbd17426c904d",
-  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQC2PZlhyrAL4S0tPIutaWQ=\n-----END PRIVATE KEY-----\n",
+  "private_key_id": "ee0a1d0_your_private_key_id_goes_here_26c904d",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvQIB___your_ private_key___ZlhyrAL4S0tPIutaWQ=\n-----END PRIVATE KEY-----\n",
   "client_email": "dream-rpi-to-cloud-service@dream-assets.iam.gserviceaccount.com",
   "client_id": "1122334462563",
   "auth_uri": "https://accounts.google.com/o/oauth2/auth",
