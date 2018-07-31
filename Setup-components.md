@@ -61,20 +61,58 @@ It's tedious to have to use the monitor, keyboard, and mouse to interact with th
 12. The final step is updating all of the Raspberry Pi software to the latest versions.  Through the terminal type: `sudo apt-get update` and then `sudo apt-get upgrade -y`. The `update` is like `git fetch` because it checks for differences, but doesn't actually download lots of data. The `upgrage` is like `git pull` because it downloads all of the data you need. This takes a while. :coffee: 
   
 
-#### If you prefer the command line
-1. run `raspi-config` to hook the Pi up to the wireless network
-1. run `raspi-config` to change the hostname to something unique that is not `raspberryPi`
-1. run `raspi-config` to set the timezone and WiFi country for the machine (under Localisation Options)
-1. update the password for the Pi account
-
-At this point you should be able to disconnect the Pi from everything except power and it should be accessible.
-Make sure you are on the **same wireless network** as it will only be availble within that subnet.
-
-1. SSH into the RPi from your laptop's terminal so you no longer need to use a separate monitor:
-`ssh pi@raspberryPi.local` where `raspberryPi` is replaced by your unique hostname.
-*if this doesn't work, verify that both your laptop and RPi are on the same network.*
-1. Disconnect your RPi from the monitor, keyboard and mouse and put it in whatever location is most convenient for you.
-
-
 ## Cloud 
-Sign up for Google's free trial and try a few tutorials for data storage to get a feel for Google Cloud.  
+1. Sign up for the free trial of Google Cloud https://cloud.google.com/ 
+2. Install `gsutil` on your laptop by doing the quickstart tutorial for Google Cloud Storage:  
+https://console.cloud.google.com/getting-started?tutorial=storage_quickstart  
+3. Log into Google Cloud from the terminal on your laptop:   
+``` 
+gcloud auth login
+```
+This will launch a window on your browser to login to Google. 
+4. `Allow` access to `Google Cloud SDK`. You will see this screen: https://cloud.google.com/sdk/auth_success  
+5. In your browser, create a project in Google Cloud with the name `DREAM-assets`. This is different from the project ID, which will be `dream-assets`. 
+6. Create a **Service Account** for your Raspberry Pi. Read Google's overview [here](https://cloud.google.com/storage/docs/authentication#service_accounts). On that page, follow the steps for Ruby
+
+follow steps in: 
+https://cloud.google.com/storage/docs/authentication#storage-authentication-ruby
+
+when you create your service key
+https://console.cloud.google.com/apis/credentials/serviceaccountkey?project=dream-assets
+
+Service account name: `DREAM-RPi-to-Cloud-service`
+Set Role to `Storage Object Creator`
+
+Hit create to download your unique JSON file that looks like this: 
+`DREAM-assets-eeff1d550add.json` 
+```
+{
+  "type": "service_account",
+  "project_id": "dream-assets",
+  "private_key_id": "ee0a1d050addb888c497a1ba2ccbbd17426c904d",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQC2PZlhyrAL4S0tPIutaWQ=\n-----END PRIVATE KEY-----\n",
+  "client_email": "dream-rpi-to-cloud-service@dream-assets.iam.gserviceaccount.com",
+  "client_id": "1122334462563",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://accounts.google.com/o/oauth2/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/dream-rpi-to-cloud-service%40dream-assets.iam.gserviceaccount.com"
+}
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

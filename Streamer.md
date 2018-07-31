@@ -17,12 +17,17 @@ Get the [screen](https://www.tecmint.com/screen-command-examples-to-manage-linux
 sudo apt-get install screen -y
 ```
 
+Get the Ruby gem bundler that allows you to run Ruby on RasPi.
+
+```
+sudo gem install bundler
+```
 
 Get the [Bluez](http://www.bluez.org/) package that allows the Raspberry Pi to access its Bluetooth components. Bluez provides the commands `hcitool` and `hcidump` which are the main tools we use to interact with Bluetooth.  
 ```
 sudo apt-get install bluez bluez-hcidump -y
 ```
-Let's validate that your Raspberry Pi is can stream BLE advertising packets. Bluez streams packets by running two commands simultaneously: `hcitool` and `hcidump`. In terminal, open two consoles on the Pi.  In the first console, start up a BLE scanner:
+Validate that your Raspberry Pi is can stream BLE advertising packets. Bluez streams packets by running two commands simultaneously: `hcitool` and `hcidump`. In terminal, open two consoles on the Pi.  In the first console, start up a BLE scanner:
 
 ```
 sudo hciconfig hc0 up
@@ -54,7 +59,7 @@ This command returns a spew of data coming out of the `hcidump` terminal. This i
 ```
 Congrats! :tada: You've validated your ability to stream BLE advertising packets.
 
-## Pull and set up the code for DREAM 
+## Get the code for DREAM 
 
 In the root directory of your RasPi, clone the git the repository:
 
@@ -67,15 +72,20 @@ At this point you'll have a directory called `DREAMassets/` with the contents of
 * **Parser** is a ruby script, `packet_parser.rb`, that parses, bundles, and sends data to the cloud. Parser gets input data from Scanner.  
 * **Configurator** is a ruby script, `configurator.rb` that enables you (the user) to identify a Tag ID, e.g., `D5:BB:5C:B3:0C:1C`. Configurator is a stand alone script, separate from Scanner and Parser.  
 
+### Validate that the Scanner works
+Run the Scanner script:  
+```./bin/tag_scanner.sh```
+You'll see output like this:   
+```   
+{ "timestamp": "2018-07-30 22:43:55.958067", "packet_data": "043E21020103011C0CB35CBBD51502010411FF59000100030003002F00A6FF28F84C01B2" }
+{ "timestamp": "2018-07-30 22:43:56.279120", "packet_data": "043E2102010301B062E97746D41502010411FF5900010003000300F304980010000EF8BF" }
+{ "timestamp": "2018-07-30 22:43:57.253110", "packet_data": "043E210201030171BF99DC8CF71502010411FF5900010003000300A9021B0082000708BD" }
+{ "timestamp": "2018-07-30 22:43:57.378878", "packet_data": "043E2102010301DFCE793166C41502010411FF5900010003000300B4025B0028003808BE" }
+{ "timestamp": "2018-07-30 22:43:57.493134", "packet_data": "043E2102010301780CD4FB91F91502010411FF590001000300030020043AF9DDFF82FCB8" }
+```  
 
+_Note that the DREAM project expects all code to be run from the Unix root diretory on the Raspberry Pi._
 
-## Scanner
+### Get 
 
-A small bash script can be used to sniff/scan BLE packets that match our desired packets from the Fujitsu tags.
-
-From the root project directory, you can run
-
-```bash
-bin/tag_scanner.sh
-```
-
+ 
