@@ -60,16 +60,10 @@ It's tedious to have to use the monitor, keyboard, and mouse to interact with th
 
 ## Cloud 
 1. Sign up for the free trial of Google Cloud https://cloud.google.com/ 
-2. Install `gsutil` on your laptop by doing the quickstart tutorial for Google Cloud Storage:  
+2. Validate your ability to store files in Google Cloud Storage by doing the quickstart tutorial:  
 https://console.cloud.google.com/getting-started?tutorial=storage_quickstart  
-3. Log into Google Cloud from the terminal on your laptop:   
-``` 
-gcloud auth login
-```
-This will launch a window on your browser to login to Google. 
-4. `Allow` access to `Google Cloud SDK`. You will see this screen: https://cloud.google.com/sdk/auth_success  
-5. In your browser, create a project in Google Cloud with the name `DREAM-assets`. This is different from the project ID, which will be `dream-assets`. 
-6. Create a **Service Account** for your Raspberry Pi. Read Google's overview [here](https://cloud.google.com/storage/docs/authentication#service_accounts). On that page, follow the steps for Ruby
+3. In your browser, create a project in Google Cloud with the name `DREAM-assets`, where we'll store data. Note the subtle difference between the Project Name and the Project ID, which will be `dream-assets`. When you personalize the code for the DREAM project, you'll use the ID not the name. 
+4. Create a **Service Account** for your Raspberry Pi. For reference, here's [Google's overview](https://cloud.google.com/storage/docs/authentication#service_accounts). On that page, follow the steps for Ruby
 
 follow steps in: 
 https://cloud.google.com/storage/docs/authentication#storage-authentication-ruby
@@ -98,7 +92,16 @@ Hit create to download your unique JSON file that looks like this:
 ```
 
 
+-----------------
 
+##Steps that Mike cut from Cloud instructions (probably superfluous)
+
+3. Log into Google Cloud from the terminal on your laptop:   
+``` 
+gcloud auth login
+```
+This will launch a window on your browser to login to Google. 
+4. `Allow` access to `Google Cloud SDK`. You will see this screen: https://cloud.google.com/sdk/auth_success  
 
 
 
