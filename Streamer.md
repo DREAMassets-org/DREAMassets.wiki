@@ -120,8 +120,32 @@ Use ctrl-x to exit Pico and save your changes.
 1. From the `DREAMassets/` directory on the RasPi, configure your environment by typing `source env.sh`
 2. Validate the you've updated your environment by typing `env | grep BUNDLE`, which should return `BUNDLE_SIZE=15`.
 3. Run Streamer by typing `bin/tag_scanner.sh | bin/packet_parser.rb` 
-4. On your laptop, in the Google Cloud Storage Console, navigate to your `dream-assets-bucket` and open the `measurements` folder. Hit `REFRESH BUCKET` a few times and within about 1 minute you should see data files begin to populate.  :tada: Congrats! You've built the Streamer! 
+4. On your laptop, in the Google Cloud Storage Console, navigate to your `dream-assets-bucket` and open the `measurements` folder. Hit `REFRESH BUCKET`. Within about 1 minute you should see data files begin to populate.  
+5. Once the files appear, hit ctrl-c to stop streaming data. 
+6. In your Google Console, click on a .csv file and open the file, which should look like this:
 
+```
+sueño,D0D7CA18963F,72.71,0.28027,0.99658,0.00781,-61,1532998245
+sueño,E294B4AF9313,76.38,0.01758,0.01318,1.06738,-71,1532998245
+sueño,D5BB5CB30C1C,70.48,-0.04248,-0.97852,0.16357,-69,1532998246
+sueño,D44677E962B0,74.99,0.05225,0.01074,1.03857,-60,1532998246
+```
+The .csv doesn't include headers so if you're trying to interpret the data, here are the headers:  
+
+```
+Hub ID, Tag ID, Temperature (F), X-acceleration (g), Y-acceleration (g), Z-acceleration (g), RSSI, Time (Epoch) 
+```
+
+
+:tada: Congrats! You've built the Streamer! Now let's get the Streamer set up to operate for a while.  
+
+6. In the `DREAMassets/` folder on the RasPi, use `pico env.sh` to make `BUNDLE_SIZE=2000`. We first hand you send bundles with 15 measurements so that the files would appear quickly in Google Cloud. We found 2000 measurements create files that are about 100KB in size, which works well. 
+7. Type `screen` to [open a remote screen](https://kb.iu.edu/d/acuy) so that you don't need to maintain a connection to the RasPi. 
+8. From the `DREAMassets/` directory, configure your environment by typing `source env.sh`
+9. Validate the you've updated your environment by typing `env | grep BUNDLE`, which should return `BUNDLE_SIZE=2000`.
+10. Run Streamer by typing `bin/tag_scanner.sh | bin/packet_parser.rb` 
+11. Type `ctrl-a ctrl-d` to disconnect from the screen without stopping the streamer. 
+12. Type `screen -r` to open the screen again. To permanantly end the Streamer, hit `ctrl-c` to stop the code and then type `exit` to terminate the screen. 
 
  
 
