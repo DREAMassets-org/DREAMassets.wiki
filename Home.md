@@ -5,3 +5,5 @@ This is a simple project for using Bluetooth Low Energy (BLE) beacons to track a
 * **Configurator** is for identifying beacons. 
 * **Installer** is for labeling beacons with traits. 
 
+The first thing you'll need to do is order your hardware. Once you have all the hardware on hand, you'll **prepare the components**. 
+
