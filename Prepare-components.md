@@ -86,7 +86,9 @@ Google will automatically download a JSON file (e.g., `DREAM-assets-eeff1d550add
 }
 ```
 
+--------------
 
+Congrats! :tada: You've prepared all of your components. You're now ready to get your BLE **Streamer** up and running.
 
 
 
