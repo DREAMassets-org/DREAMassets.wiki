@@ -65,24 +65,13 @@ https://console.cloud.google.com/getting-started?tutorial=storage_quickstart
 3. In your browser, create a project in Google Cloud with the name `DREAM-assets`, where you'll store data. Note the subtle difference between the Project Name and the Project ID, `dream-assets`. When you personalize the code for the DREAM project, you'll use the ID not the name. 
 4. Follow [Google's instructions](https://cloud.google.com/storage/docs/authentication#service_accounts) to create **Service account credentials
 ** in JSON format for your Raspberry Pi. (Google's provides instructions for many types of authentication, which we don't use in the DREAM Project -- just scroll down to `Service account credentials`.) 
-  * For the `Service account name` enter `dream-rpi-to-cloud`.
+  * For the `Service account name` enter `dream-rpi-to-cloud-service`.
   * For the `Project role` select `Storage` -> `Storage Admin`. 
   * For the `Cloud Storage Role` select `Admin`. 
   * Click on `Furnish a new private key` and select `JSON`.
-  * Click on `SAVE`. *Google will automatically download a JSON file to your laptop with the key for your Raspberry Pi.*
-
----- left off here. 12.15pm
-
-
-For reference, here's . 
-when you create your service key
-https://console.cloud.google.com/apis/credentials/serviceaccountkey?project=dream-assets
-
-Service account name: `DREAM-RPi-to-Cloud-service`
-Set Role to `Storage Object Creator`
-
-Hit create to download your unique JSON file that looks like this: 
-`DREAM-assets-eeff1d550add.json` 
+  * Click on `SAVE`. 
+  
+Google will automatically download a JSON file (e.g., `DREAM-assets-eeff1d550add.json`) to your laptop with the key for your Raspberry Pi that looks like this:  
 ```
 {
   "type": "service_account",
@@ -97,22 +86,6 @@ Hit create to download your unique JSON file that looks like this:
   "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/dream-rpi-to-cloud-service%40dream-assets.iam.gserviceaccount.com"
 }
 ```
-
-
------------------
-
-##Steps that Mike cut from Cloud instructions (probably superfluous)
-
-3. Log into Google Cloud from the terminal on your laptop:   
-``` 
-gcloud auth login
-```
-This will launch a window on your browser to login to Google. 
-4. `Allow` access to `Google Cloud SDK`. You will see this screen: https://cloud.google.com/sdk/auth_success  
-
-
-
-
 
 
 
