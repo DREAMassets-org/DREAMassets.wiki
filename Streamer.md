@@ -81,8 +81,49 @@ From the `DREAMassets/` directory, run the Scanner script `./bin/tag_scanner.sh`
 { "timestamp": "2018-07-30 22:43:57.378878", "packet_data": "043E2102010301DFCE793166C41502010411FF5900010003000300B4025B0028003808BE" }
 { "timestamp": "2018-07-30 22:43:57.493134", "packet_data": "043E2102010301780CD4FB91F91502010411FF590001000300030020043AF9DDFF82FCB8" }
 ```  
-### Enter your unique variables 
 
+If `tag_scanner.sh` is streaming output every few seconds, then it's working.  If there's no output, then you need to debug. One issue might be that you don't have any Fujitsu tags turned on and located near to the Raspberry Pi. `tag_scanner.sh` only outputs data for tags and filters out any other BLE data. 
+
+### Enter your unique personal variables 
+You'll need to enter your unique personal variables into two files, `DREAMassets/env.sh` and `DREAMassets/secrets/credentials.json` on your RasPi to send your data to your personal Google Cloud account. To get you started, we've included `example` files for you to edit. 
+
+**First get set up your Google Cloud Storage account:**  
+1. In the browser on your laptop, open your [Google Cloud Storage Console](https://console.cloud.google.com/storage/browser/) and select the project you created, `dream-assets-project`. 
+2. Click `CREATE BUCKET`. Name your bucket `dream-assets-bucket` and select `Regional` as your storage class. Then click `CREATE`. 
+3. Click on your `dream-assets-bucket` and then `Create folder`. Name your new folder `measurements`, which is also called the `measurements` directory.  
+
+**Then set up your Raspberry Pi**  
+1. Make sure that you're still SSH'd into your RasPi
+1. In your terminal, type `mv env.example.sh env.sh` to rename the file so that it's no longer an example.
+3. Type `pico env.sh` to open the file and replace the three `bogus` values with the real values for your Google Cloud Storage that you just created: 
+
+```
+# This is an example environment file. All values are bogus. You need to replace them. 
+# You must replace these bogus values with real values in order for the DREAM project to work. 
+export GOOGLE_PROJECT_ID=bogus-project-ID
+export GOOGLE_BUCKET=bogus-bucket
+export GOOGLE_DIRECTORY=bogus-directory
+# This environmental file looks for you credentials.json in the /secrets folder to get the key to your Service account in Google Cloud Storage. 
+export GOOGLE_CREDENTIALS_JSON_FILE="./secrets/credentials.json"
+
+# optionals
+export BUNDLE_SIZE=15
+export LOG_LEVEL=DEBUG
+```
+Use ctrl-x to exit Pico and save your changes. 
+
+4. On your laptop, open the JSON file with the Google key that you created in `Prepare components`.  
+5. From the `DREAMassets/` directory on the RasPi, type `cd secrets` and `rm credentials.example.json` to remove the example credentials file since it's just a placeholder.  
+6. Type `touch credentials.json` to create your credentials file then `pico credentials.json` to open the file for editing. Copy the contents your Google key and paste them into `credentials.json`. Be careful not to add any extra characters (e.g., spaces or carriage returns) since that will break the project. 
+
+### Send your tag data to Google Cloud 
+1. From the `DREAMassets/` directory on the RasPi, configure your environment by typing `source env.sh`
+2. Validate the you've updated your environment by typing `env | grep BUNDLE`, which should return `BUNDLE_SIZE=15`.
+3. Run Streamer by typing `bin/tag_scanner.sh | bin/packet_parser.rb` 
+4. On your laptop, in the Google Cloud Storage Console, navigate to your `dream-assets-bucket` and open the `measurements` folder. Hit `REFRESH BUCKET` a few times and within about 1 minute you should see data files begin to populate.  :tada: Congrats! You've built the Streamer! 
+
+
+ 
 
  
  
