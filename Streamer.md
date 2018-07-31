@@ -3,12 +3,12 @@
 The purpose of **Streamer** is to send data from Fujitsu BLE beacon **Tags** via a **Hub** (Raspberry Pi) to the **Cloud** (Google Cloud Storage). 
 
 ### Do this first
-By this point, you need to have set up the components of the DREAM Project per the instructions in `Setup componenets`.  From your laptop, SSH into your Hub (Raspberry Pi) using the command `ssh pi@sueño.local` where you've replaced `sueño` with your unique Hub name. 
+By this point, you need to have set up the components of the DREAM Project per the instructions in `Prepare componenets`.  From your laptop, SSH into your Hub (Raspberry Pi) using the command `ssh pi@sueño.local` where you've replaced `sueño` with your unique Hub name. 
 
 ## Install Raspberry Pi packages
-The DREAM Assets project uses extra packages for the Raspberry Pi beyond the default packages.  First, install the default packages again to ensure they're installed correctly. (This will go very quickly, if it was successful the first time).   
+The DREAM Assets project uses extra packages for the Raspberry Pi, in addition to the default upgrade.  First, re-install the default packages again to ensure they're installed correctly. (This will go very quickly, if it was successful the first time).   
 ```
-sudo apt-get update
+sudo apt-get update  
 sudo apt-get upgrade -y
 ```
 
@@ -27,13 +27,13 @@ Get the [Bluez](http://www.bluez.org/) package that allows the Raspberry Pi to a
 ```
 sudo apt-get install bluez bluez-hcidump -y
 ```
-Validate that your Raspberry Pi is can stream BLE advertising packets. Bluez streams packets by running two commands simultaneously: `hcitool` and `hcidump`. In terminal, open two consoles on the Pi.  In the first console, start up a BLE scanner:
+Validate that your Raspberry Pi can stream BLE advertising packets. Bluez streams packets by running two commands simultaneously: `hcitool` and `hcidump`. In terminal, open two consoles on the Pi.  In the first console, start up a BLE scanner:
 
 ```
 sudo hciconfig hc0 up
 sudo hcitool lescan
 ```
-This will return a list of hexadecimal BLE hardware addresses and device names, which by default are `unknown`. Sample output:
+This listens for nearby BLE devices and returns a list of hexadecimal BLE hardware addresses and device names. By default the device names are `unknown`. Sample output:
 ```
 D5:BB:5C:B3:0C:1C (unknown)
 7C:64:56:36:1F:D9 (unknown)
@@ -49,7 +49,7 @@ While the first console continues to output BLE addresses, go to the second cons
 ```
 sudo hcidump --raw -t
 ```
-This command returns a spew of data coming out of the `hcidump` terminal. This is a timestamp followed by raw bytes of data in hexidecimal format:
+The `hcidump` command spews out the advertising data packets for the BLE devices seen by `hcitool`. The output of `hcidump` is a timestamp followed by raw bytes of data in hexidecimal format:  
 ```
 2018-07-30 22:10:12.519242 > 04 3E 23 02 01 00 01 90 2D A5 6C 18 55 17 02 01 06 13 FF 4C 00 0C 0E 00 5F 36 E2 C9 5C 2D 08 B1 72 A7 09 E3 AD CB
 2018-07-30 22:10:12.551027 > 04 3E 0C 02 01 04 01 90 2D A5 6C 18 55 00 CC
@@ -57,7 +57,7 @@ This command returns a spew of data coming out of the `hcidump` terminal. This i
 2018-07-30 22:10:12.608440 > 04 3E 19 02 01 04 01 89 A5 E3 30 B4 18 0D 02 01 06 09 08 4E 65 73 74 20 43 61 6D A5
 ...
 ```
-Congrats! :tada: You've validated your ability to stream BLE advertising packets.
+Congrats! :tada: You've validated your ability to stream BLE advertising packets on your Raspberry Pi. 
 
 ## Get the code for DREAM 
 
@@ -67,15 +67,13 @@ In the root directory of your RasPi, clone the git the repository:
 git clone https://github.com/DREAMassets-org/DREAMassets.git
 ```
 
-At this point you'll have a directory called `DREAMassets/` with the contents of the github repo. The files in the `/bin/` folder are executable binaries; the binaries rely upon the files in the `/lib/` and `/secrets/` folders. Here's how the binaries work:  
-* **Scanner** is a unix bash script, `tag_scanner.sh`, that runs Bluez commands `hcitool` and `hcidump`. For each BLE advertising packet Scanner outputs a JSON with a `timestamp` and `data packet`.  Scanner outputs data to Parser.  
-* **Parser** is a ruby script, `packet_parser.rb`, that parses, bundles, and sends data to the cloud. Parser gets input data from Scanner.  
-* **Configurator** is a ruby script, `configurator.rb` that enables you (the user) to identify a Tag ID, e.g., `D5:BB:5C:B3:0C:1C`. Configurator is a stand alone script, separate from Scanner and Parser.  
+At this point you'll have a directory called `DREAMassets/` with the contents of the github repo. The files in the `/bin/` folder are executable binaries, which rely upon the files in the `/lib/` and `/secrets/` folders. Here's how the binaries work:  
+* **Scanner** is a unix bash script, `tag_scanner.sh`, that runs Bluez commands `hcitool` and `hcidump`. For each BLE advertising packet Scanner outputs a JSON with a `timestamp` and `data packet`.  
+* **Parser** is a ruby script, `packet_parser.rb`, that gets JSONs from Scanner which Parser then parses, bundles, and sends data to the cloud. 
+* **Configurator** is a ruby script, `configurator.rb` that enables you (the user) to identify a Tag ID, e.g., `D5:BB:5C:B3:0C:1C`.  
 
 ### Validate that the Scanner works
-Run the Scanner script:  
-```./bin/tag_scanner.sh```
-You'll see output like this:   
+From the `DREAMassets/` directory, run the Scanner script `./bin/tag_scanner.sh` and you'll see output like this:   
 ```   
 { "timestamp": "2018-07-30 22:43:55.958067", "packet_data": "043E21020103011C0CB35CBBD51502010411FF59000100030003002F00A6FF28F84C01B2" }
 { "timestamp": "2018-07-30 22:43:56.279120", "packet_data": "043E2102010301B062E97746D41502010411FF5900010003000300F304980010000EF8BF" }
@@ -83,9 +81,8 @@ You'll see output like this:
 { "timestamp": "2018-07-30 22:43:57.378878", "packet_data": "043E2102010301DFCE793166C41502010411FF5900010003000300B4025B0028003808BE" }
 { "timestamp": "2018-07-30 22:43:57.493134", "packet_data": "043E2102010301780CD4FB91F91502010411FF590001000300030020043AF9DDFF82FCB8" }
 ```  
+### Enter your unique variables 
 
-_Note that the DREAM project expects all code to be run from the Unix root diretory on the Raspberry Pi._
 
-### Get 
-
+ 
  
