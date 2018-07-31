@@ -63,7 +63,7 @@ It's tedious to have to use the monitor, keyboard, and mouse to interact with th
 2. Validate your ability to store files in Google Cloud Storage by doing the quickstart tutorial:  
 https://console.cloud.google.com/getting-started?tutorial=storage_quickstart  
 3. In your browser, create a project in Google Cloud with the name `DREAM-assets`, where you'll store data. Note the subtle difference between the Project Name and the Project ID, `dream-assets`. When you personalize the code for the DREAM project, you'll use the ID not the name. 
-4. Follow [Google's instructions](https://cloud.google.com/storage/docs/authentication#service_accounts) to create **Service account credentials** in JSON format for your Raspberry Pi. (Google's provides instructions for many types of authentication, which we don't use in the DREAM Project -- just scroll down to `Service account credentials`.) 
+4. Follow [Google's instructions](https://cloud.google.com/storage/docs/authentication#service_accounts) to create **Service account credentials** in JSON format for your Raspberry Pi. (Google's page includes instructions for many types of authentication, which we don't use in the DREAM Project -- just scroll down to `Service account credentials`.) 
   * For the `Service account name` enter `dream-rpi-to-cloud-service`.
   * For the `Project role` select `Storage` -> `Storage Admin`. 
   * For the `Cloud Storage Role` select `Admin`. 
