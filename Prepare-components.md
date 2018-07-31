@@ -1,4 +1,4 @@
-## Here's how to set up the components of your DREAM project 
+## Here's how to prepare the components of your DREAM project 
 
 The **DREAM assets** project has the following components:
 
