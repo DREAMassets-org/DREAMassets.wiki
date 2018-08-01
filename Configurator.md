@@ -41,49 +41,32 @@ _In case you're curious what's happening under the hood, `configurator.rb` uses 
 
 
 ### Identify Mode  
-You've now finished `setup` so you know how many Tags the Hub hears and you 
+You've now finished `setup` so you know how many Tags the Hub hears which include the Tags you're trying to identify along with other Tags causing noise. 
 
-1.  
-To run it:
-```
-bin/configurator.rb identify -n 3
-```
-
-where `n` represents the number of tags you are looking for.  The configurator will pick the closest 5 tags (from the last run
-of setup and sorted by RSSI) and look for only those.
-
-This interactive application will show the activity of each tag that it's watching.  Idle shows a `.`.  When a tag is flipped
-you'll see a `|`.
-
-e.g.
-
-For one tag that has one flip, you might see this:
-
-```
-EDA9 5A3F 8FE0	.................|......
-```
-
-Additional data is reported periodically (about every 2 or 3 seconds).  When you are finished flipping tags, hit `Ctrl+C` and you'll
-get a report of the tags and that were flipped in the order they were flipped.
-
-
-Sample Output:
+1.  Run the command: 
 ```
 bin/configurator.rb identify -n 5
-Thanks for playing.
+```
+You can replace the `5` with however many Tags you'd like.  In this command, `n` represents the number of tags you are looking for.  The configurator will pick the Tags using the last run of setup.
 
+This command launches an interactive application that shows the activity of each tag.  For each Tag, the application outputs a `.` when the Hub receives a packet of data.  When you flip a Tag
+you'll see a `|`. Note that the Tags only broadcast one time per second so wait a few seconds between flipping Tags. Sample Output:  
+```
 F991 FBD4 0C78	.........................
-E24B 5296 F2B3	............|.............
+E24B 5296 F2B3	............|........
 EDA9 5A3F 8FE0	.................|......
 F814 D580 FA46	....................|....
 FDD5 7779 1B47	......................|..
+```
+Data arrives sporadically, about every 2 or 3 seconds, so be patient. When you're done flipping Tags, hit `ctrl+c` to generate report of the Tags in the order they were flipped.
 
+```
 Here are the tags you flipped.
 (1) E24B 5296 F2B3
 (2) EDA9 5A3F 8FE0
 (3) F814 D580 FA46
 (4) FDD5 7779 1B47
 ```
+In this case, the user never flipped Tag `F991` so it's not included in the list but the other four Tags are are shown in the order they were flipped. 
 
-You can see from above the first one that was flipped was `E24B`, second was `EDA9` etc.  And `F991` had no flips so it does not show up in the report.
-
+Congrats! :tada: You can now use this list from the Configurator to label your Tags with their Tag IDs.  
