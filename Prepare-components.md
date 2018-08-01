@@ -86,6 +86,12 @@ Google will automatically download a JSON file (e.g., `DREAM-assets-eeff1d550add
 }
 ```
 
+## Soracom
+1. Setup an account with [Soracom](https://soracom.io/). 
+2. Add a credit card for payment. 
+3. Register your Soracom SIM card 
+4. Activate the SIM.
+
 --------------
 
 Congrats! :tada: You've prepared all of your components. You're now ready to get your BLE **Streamer** up and running.
