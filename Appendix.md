@@ -10,7 +10,7 @@ This will show the last 10 rows of the log file.  The `-f` means that if more ro
 
 ## Github 
 Here are the commands we used
-* `git lola` visually display the tree to see branches. 
+* `git lola` visually display the tree to see branches. Exit by typing `q`. Scroll up and down with the keyboard only -- mouse breaks it. 
 * `HEAD ->` is where my local remote repo is pointed. 
 * `origin/master` is where the repo is in the Github cloud
 * `git fetch` check for changes between the local and the origin
