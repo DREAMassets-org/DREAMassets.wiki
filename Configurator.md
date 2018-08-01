@@ -1,22 +1,22 @@
 
-##How to install and operate Configurator
+## How to install and operate Configurator
 The purpose of Configurator is to allow you to verify the `Tag ID` of your Fujitsu BLE beacon Tags that are nearby to your Raspberry Pi. 
 
-###Do this first
+### Do this first
 By this point, you need to have set up the components of the DREAM Project per the instructions in `Prepare componenets`. You also need to have gotten **Streamer** working, since the **Configurator** relies on some components from **Streamer**. From your laptop, SSH into your Hub (Raspberry Pi) using the command `ssh pi@sueño.local` where you've replaced `sueño` with your unique Hub name.  
 
 
 ### Setup Mode
 
-1. From the `/DREAMassets/` folder on your Raspberry Pi, run the command:
+1. From the `/DREAMassets/` folder on your Hub, run the command:
 ```
-bin/configurator.rb setup -s 10
+./bin/configurator.rb setup -s 10
 ```
-For the next 10 seconds, the Raspberry Pi will scan for nearby Tags.
+For the next 10 seconds, the Hub will scan for nearby Tags.
 
-2. Now place the Tags you're trying to identify as close as possible to the RasPi. If the Tags touch the RasPi, that's great. Again, run the command:
+2. Now place the Tags you're trying to identify as close as possible to the Hub. If the Tags touch the Hub, that's great. Again, run the command:
 ```
-bin/configurator.rb setup -s 10
+./bin/configurator.rb setup -s 10
 ```
 
 
@@ -35,18 +35,18 @@ Scanning for ~10 seconds...done
 (8)  D5BB 5CB3 0C1C          -73      2
 (9)  F78C DC99 BF71          -74      4
 ```
-3. In setup mode, the configurator lists nearby Tags by signal strength (RSSI), with the strongest signal at the top. In the example above, I placed three tags on top of `sueño`, my RasPi. I know that tags #1, #2, and #3 are the tags I just placed because their signal strength is high and they show a large change in signal strength (`Δ RSSI`) from the previous measurement. 
+3. In setup mode, the configurator lists nearby Tags by signal strength (RSSI), with the strongest signal at the top. In the example above, I placed three tags on Top of `sueño`, my Hub. I know that tags #1, #2, and #3 are the tags I just placed because their signal strength is high and they show a large change in signal strength (`Δ RSSI`) from the previous measurement.  The Configurator says that it's measuring change from the last time I ran `setup` which it lists as `49 seconds ago`. 
 
-In case you're curious what's happening under the hood, `configurator.rb` uses `bin/tag_scanner.sh` to listen for Tags and report back the found tag id's and RSSI.  
-
-------  Mike left off here Tues July 31st -------
+_In case you're curious what's happening under the hood, `configurator.rb` uses `bin/tag_scanner.sh` to listen for Tags and report back the Tag IDs and RSSIs._  
 
 
-### Identify Mode
+### Identify Mode  
+You've now finished `setup` so you know how many Tags the Hub hears and you 
 
+1.  
 To run it:
 ```
-bin/configurator.rb identify -n 5
+bin/configurator.rb identify -n 3
 ```
 
 where `n` represents the number of tags you are looking for.  The configurator will pick the closest 5 tags (from the last run

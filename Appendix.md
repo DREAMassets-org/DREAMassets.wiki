@@ -19,6 +19,11 @@ Here are the commands we used
 * `git add .` adds changed files for staging
 * `git commit -m "meaningful message here"` commits the staged files
 * `git push` uploads my changed files from my remote to the origin
+* `git branch` see my git branches
+* `git branch [new branch name]` create a new branch for my changes 
+* `git checkout [branch]` switch to a branch 
+* `git push -u origin [new branch name]` tell Github in the cloud about my new local branch 
+* `git branch -d [new branch name` when I'm finished with my branch, I can delete it locally. Using `-d` is a safe delete -- Git checks whether I've merged my changes into the master. If not, it won't delete in case I've made a mistake. If I want to throw away a branch without merging changes, then I need to use `-D` to force the delete. 
 
 ## Secrets
 The secrets folder holds my unique keys. Don't publish these. 
