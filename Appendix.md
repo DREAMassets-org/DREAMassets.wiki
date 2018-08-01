@@ -25,6 +25,13 @@ Here are the commands we used
 * `git push -u origin [new branch name]` tell Github in the cloud about my new local branch 
 * `git branch -d [new branch name` when I'm finished with my branch, I can delete it locally. Using `-d` is a safe delete -- Git checks whether I've merged my changes into the master. If not, it won't delete in case I've made a mistake. If I want to throw away a branch without merging changes, then I need to use `-D` to force the delete. 
 
+## Raspberry Pi
+RasPi runs Unix. By default, the user login is `pi` and the password is `raspberry`. Change the password ASAP.
+
+Useful commands:  
+* `raspi-config` loads the configuration menu where I can toggle between a GUI and CLI on start.  
+* I got the RasPi NOOBS setup from [here](https://www.raspberrypi.org/help/noobs-setup/2/) and the SD Card interface from [here](https://www.sdcard.org/downloads/formatter_4/eula_mac/index.html). NOOBS is more than 1GB so it takes hours to download :/ 
+
 ## Secrets
 The secrets folder holds my unique keys. Don't publish these. 
 
