@@ -26,3 +26,5 @@ The secrets folder holds my unique keys. Don't publish these.
 ## Gem files
 They make ruby work :) and need to be in the root directory
 
+## Old README
+Put Jon's original readme here  
