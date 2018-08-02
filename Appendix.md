@@ -26,7 +26,7 @@ Here are the commands we used
 * `git branch -d [new branch name` when I'm finished with my branch, I can delete it locally. Using `-d` is a safe delete -- Git checks whether I've merged my changes into the master. If not, it won't delete in case I've made a mistake. If I want to throw away a branch without merging changes, then I need to use `-D` to force the delete. 
 
 ## Raspberry Pi
-RasPi runs Unix. By default, the user login is `pi` and the password is `raspberry`. Change the password ASAP.
+RasPi runs Unix. By default, the Hostname is `raspberrypi`, the user login is `pi` and the password is `raspberry`. Change the password ASAP.
 
 Useful commands:  
 * `raspi-config` loads the configuration menu where I can toggle between a GUI and CLI on start.  
