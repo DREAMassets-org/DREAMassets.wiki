@@ -37,6 +37,7 @@ It's tedious to have to use the monitor, keyboard, and mouse to interact with th
 4. Under the `System` tab: 
   * Click `Change Password` and put a unique **Hub password**.
   * Click `Hostname` and put a unique name, which we call the **Hub name**. Throughout this project we use `sueño` as our Hub name; your Hub name should be unique. 
+  * Keep auto login enabled and the user as `pi`
 5. Select the `Interfaces` tab:
   * Click `Enable` for SSH.
 6. Select the `Localisation` tab:
@@ -52,18 +53,25 @@ It's tedious to have to use the monitor, keyboard, and mouse to interact with th
   * Enter the password you defined for your Hub. *You're now SSH'd into the RasPi*. 
   * Type `ls` to list all of the contents of the root directory of the Raspberry Pi.  You'll see a bunch of folders.
   * Use the mouse and keyboard connected to the Raspberry Pi to open a terminal. Type `ls`. You should see the same bunch of folders on the monitor connected to the RasPi and on your laptop screen.  
+  * _Debug:_ If set the Hostname on the RasPi to a name that you've used already, then you might see `WARNING: POSSIBLE DNS SPOOFING DETECTED!`. To fix this, you'll need to navigate to your `.ssh/known_hosts` file and remove the line containing `sueño`, or whatever Hostname you're using.  
 11. Whether you see the same folders determines that the validation worked or failed:
   * If the folder-viewing test worked, congrats! :tada: *You can now control the RasPi via SSH from your computer.*  Disconnect the monitor, mouse, and keyboard from the RasPi. Feel free to unplug the RasPi and move it to whatever location is most convenient for you -- just be sure to plug it back in to power. As long as it's powered on and within range of wifi, you can SSH in from your laptop.
   * If the folder-viewing test failed, there are a few steps you can take to debug. (1) Ensure that your Raspberry Pi and laptop are on the same wifi network. (2) Ensure that the wifi network allows devices to see each other -- some guest wifi networks prevent this for security purposes. 
 12. The final step is updating all of the Raspberry Pi software to the latest versions.  
-  * Through the terminal type: `sudo apt-get update` and then `sudo apt-get upgrade -y`. The `update` is like `git fetch` because it checks for differences, but doesn't actually download lots of data. The `upgrage` is like `git pull` because it downloads all of the data you need. This takes a while. :coffee: 
+  * Through the terminal type: 
+```
+sudo apt-get update  
+sudo apt-get upgrade -y
+```
+The `update` is like `git fetch` because it checks for differences, but doesn't actually download lots of data. The `upgrage` is like `git pull` because it downloads all of the data you need. This takes a while. :coffee: 
 
 ## Cloud 
 1. Sign up for the free trial of Google Cloud https://cloud.google.com/ 
 2. Validate your ability to store files in Google Cloud Storage by doing the quickstart tutorial:  
 https://console.cloud.google.com/getting-started?tutorial=storage_quickstart  
-3. In your browser, create a project in Google Cloud with the name `dream-assets-project`, where you'll store data. (If you choose a different name, note that there might be a difference between the Project Name and the Project ID).
+3. In your browser, create a project in Google Cloud with the name `dream-assets-project`, where you'll store data. It will take a few minutes before your new project appears in the Console so be patient :coffee: (If you choose a different name, note that there might be a difference between the Project Name and the Project ID).
 4. Follow [Google's instructions](https://cloud.google.com/storage/docs/authentication#service_accounts) to create **Service account credentials** in JSON format for your Raspberry Pi. (Google's page includes instructions for many types of authentication, which we don't use in the DREAM Project -- just scroll down to `Service account credentials`.) 
+  * Select `Service account key` -- this means that we're putting the key on a device (our Hub) as opposed to giving the key to a human user. 
   * For the `Service account name` enter `dream-rpi-to-cloud-service`.
   * For the `Project role` select `Storage` -> `Storage Admin`. 
   * For the `Cloud Storage Role` select `Admin`. 
@@ -94,7 +102,7 @@ Google will automatically download a JSON file (e.g., `DREAM-assets-eeff1d550add
 
 --------------
 
-Congrats! :tada: You've prepared all of your components. You're now ready to get your BLE **Streamer** up and running.
+Congrats! :tada: You've prepared all of your components. You're now ready to get your BLE [**Streamer**](https://github.com/DREAMassets-org/DREAMassets/wiki/Streamer) up and running.
 
 
 
