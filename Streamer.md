@@ -17,10 +17,20 @@ Get the [screen](https://www.tecmint.com/screen-command-examples-to-manage-linux
 sudo apt-get install screen -y
 ```
 
-Get the Ruby gem bundler that allows you to run Ruby on RasPi.
+Install C libraries since the ruby libraries are counting on these C libraries being present.
+```
+sudo apt-get install libncurses5-dev libncursesw5-dev ruby-dev -y
+```
 
+Get the Ruby gem bundler that allows you to run Ruby on RasPi.
 ```
 sudo gem install bundler
+```
+
+Make sure you're in the base directory for the project and install the ruby gems: 
+```
+cd ~/DREAMassets
+bundle install 
 ```
 
 Get the [Bluez](http://www.bluez.org/) package that allows the Raspberry Pi to access its Bluetooth components. Bluez provides the commands `hcitool` and `hcidump` which are the main tools we use to interact with Bluetooth.  
@@ -33,7 +43,7 @@ Validate that your Raspberry Pi can stream BLE advertising packets. Bluez stream
 sudo hciconfig hc0 up
 sudo hcitool lescan
 ```
-This listens for nearby BLE devices and returns a list of hexadecimal BLE hardware addresses and device names. By default the device names are `unknown`. Sample output:
+This listens for nearby BLE devices and returns a list of hexadecimal BLE hardware addresses and device names. By default the device names are `unknown`. You can `ctrl-c` to stop the streaming so that you can read the output.  Sample output:
 ```
 D5:BB:5C:B3:0C:1C (unknown)
 7C:64:56:36:1F:D9 (unknown)
@@ -44,8 +54,7 @@ D5:BB:5C:B3:0C:1C (unknown)
 DC:56:E7:3C:F6:5F (unknown)
 ...
 ```
-
-While the first console continues to output BLE addresses, go to the second console and start up the data dumper:
+Restart `hcitool` so that it continues to output BLE addresses. SSH into a second console and start up the data dumper:
 ```
 sudo hcidump --raw -t
 ```
@@ -57,7 +66,7 @@ The `hcidump` command spews out the advertising data packets for the BLE devices
 2018-07-30 22:10:12.608440 > 04 3E 19 02 01 04 01 89 A5 E3 30 B4 18 0D 02 01 06 09 08 4E 65 73 74 20 43 61 6D A5
 ...
 ```
-Congrats! :tada: You've validated your ability to stream BLE advertising packets on your Raspberry Pi. 
+Congrats! :tada: You've validated your ability to stream BLE advertising packets on your Raspberry Pi. Again, You can `ctrl-c` to stop the output.
 
 ## Get the code for DREAM 
 
@@ -73,7 +82,15 @@ At this point you'll have a directory called `DREAMassets/` with the contents of
 * **Configurator** is a ruby script, `configurator.rb` that enables you (the user) to identify a Tag ID, e.g., `D5:BB:5C:B3:0C:1C`.  
 
 ### Validate that the Scanner works
-From the `DREAMassets/` directory, run the Scanner script `./bin/tag_scanner.sh` and you'll see output like this:   
+Go into the `DREAMassets/` directory:
+```
+cd DREAMassets
+```
+And run the Scanner script 
+```
+./bin/tag_scanner.sh
+``` 
+You'll see output like this:   
 ```   
 { "timestamp": "2018-07-30 22:43:55.958067", "packet_data": "043E21020103011C0CB35CBBD51502010411FF59000100030003002F00A6FF28F84C01B2" }
 { "timestamp": "2018-07-30 22:43:56.279120", "packet_data": "043E2102010301B062E97746D41502010411FF5900010003000300F304980010000EF8BF" }
@@ -82,7 +99,9 @@ From the `DREAMassets/` directory, run the Scanner script `./bin/tag_scanner.sh`
 { "timestamp": "2018-07-30 22:43:57.493134", "packet_data": "043E2102010301780CD4FB91F91502010411FF590001000300030020043AF9DDFF82FCB8" }
 ```  
 
-If `tag_scanner.sh` is streaming output every few seconds, then it's working.  If there's no output, then you need to debug. One issue might be that you don't have any Fujitsu tags turned on and located near to the Raspberry Pi. `tag_scanner.sh` only outputs data for tags and filters out any other BLE data. 
+The `tag_scanner` outputs more slowly than `hcidump` because `hcidump` outputs every BLE packet whereas `tag_scanner` only outputs packets from Tags.  Again, use `ctrl-c` to stop the scanner.  
+
+_Debug_: If there's no output, then one issue might be that you don't have any Tags turned on and located near to the Hub.  
 
 ### Enter your unique personal variables 
 You'll need to enter your unique personal variables into two files, `DREAMassets/env.sh` and `DREAMassets/secrets/credentials.json` on your RasPi to send your data to your personal Google Cloud account. To get you started, we've included `example` files for you to edit. 
@@ -94,10 +113,19 @@ You'll need to enter your unique personal variables into two files, `DREAMassets
 
 **Then set up your Raspberry Pi**  
 1. Make sure that you're still SSH'd into your RasPi
-1. In your terminal, type `mv env.example.sh env.sh` to rename the file so that it's no longer an example.
-3. Type `pico env.sh` to open the file and replace the three `bogus` values with the real values for your Google Cloud Storage that you just created: 
+2. Rename the environment file so that it's no longer an example. Run the command: 
+```
+mv env.example.sh env.sh
+``` 
+3. Edit the environment file and replace the three `bogus` values with the real values for your Google Cloud Storage that you just created. Run the command: 
 
 ```
+pico env.sh
+```
+
+which should open a screen like this: 
+
+```  
 # This is an example environment file. All values are bogus. You need to replace them. 
 # You must replace these bogus values with real values in order for the DREAM project to work. 
 export GOOGLE_PROJECT_ID=bogus-project-ID
@@ -110,16 +138,43 @@ export GOOGLE_CREDENTIALS_JSON_FILE="./secrets/credentials.json"
 export BUNDLE_SIZE=15
 export LOG_LEVEL=DEBUG
 ```
-Use ctrl-x to exit Pico and save your changes. 
+Use `ctrl-x` to exit Pico and save your changes. 
 
-4. On your laptop, open the JSON file with the Google key that you created in `Prepare components`.  
-5. From the `DREAMassets/` directory on the RasPi, type `cd secrets` and `rm credentials.example.json` to remove the example credentials file since it's just a placeholder.  
-6. Type `touch credentials.json` to create your credentials file then `pico credentials.json` to open the file for editing. Copy the contents your Google key and paste them into `credentials.json`. Be careful not to add any extra characters (e.g., spaces or carriage returns) since that will break the project. 
+4. On your laptop, open the `Service Account Key` -- that's the JSON file with the Google key that you created in `Prepare components`.  
+5. From the `DREAMassets/` directory on the RasPi, navigage to the secrets folder: 
+```
+cd secrets
+``` 
+
+and remove the example credentials file since it's just a placeholder:
+```
+rm credentials.example.json
+```
+ 
+6. Create your credentials file 
+```
+touch credentials.json
+``` 
+and then edit that file using:
+```
+pico credentials.json
+``` 
+7. Copy overthe contents your Google key and paste them into `credentials.json`. Be careful not to add any extra characters (e.g., spaces or carriage returns) since that will break the project. 
 
 ### Send your tag data to Google Cloud 
-1. From the `DREAMassets/` directory on the RasPi, configure your environment by typing `source env.sh`
-2. Validate the you've updated your environment by typing `env | grep BUNDLE`, which should return `BUNDLE_SIZE=15`.
-3. Run Streamer by typing `bin/tag_scanner.sh | bin/packet_parser.rb` 
+1. From the `DREAMassets/` directory on the RasPi, configure your environment by typing:
+```
+source env.sh
+```
+2. Validate the you've updated your environment by typing:
+```
+env | grep BUNDLE
+```
+which should return `BUNDLE_SIZE=15`.
+3. Run Streamer by typing:  
+```
+bin/tag_scanner.sh | bin/packet_parser.rb
+```
 4. On your laptop, in the Google Cloud Storage Console, navigate to your `dream-assets-bucket` and open the `measurements` folder. Hit `REFRESH BUCKET`. Within about 1 minute you should see data files begin to populate.  
 5. Once the files appear, hit ctrl-c to stop streaming data. 
 6. In your Google Console, click on a .csv file and open the file, which should look like this:
@@ -139,12 +194,31 @@ Hub ID, Tag ID, Temperature (F), X-acceleration (g), Y-acceleration (g), Z-accel
 
 :tada: Congrats! You've built the Streamer! Now let's get the Streamer set up to operate for a while.  
 
-6. In the `DREAMassets/` folder on the RasPi, use `pico env.sh` to make `BUNDLE_SIZE=2000`. We first hand you send bundles with 15 measurements so that the files would appear quickly in Google Cloud. We found 2000 measurements create files that are about 100KB in size, which works well. 
-7. Type `screen` to [open a remote screen](https://kb.iu.edu/d/acuy) so that you don't need to maintain a connection to the RasPi. 
-8. From the `DREAMassets/` directory, configure your environment by typing `source env.sh`
-9. Validate the you've updated your environment by typing `env | grep BUNDLE`, which should return `BUNDLE_SIZE=2000`.
-10. Run Streamer by typing `bin/tag_scanner.sh | bin/packet_parser.rb` 
-11. Type `ctrl-a ctrl-d` to disconnect from the screen without stopping the streamer. 
+6. The Hub aggregates data packets from the Tags into a Bundle because it can't relay each packet individually to the Cloud. For testing purposes, we kept the bundle small, `BUNDLE_SIZE=15`. Now, you need to increase the bundle size: 
+```
+pico env.sh
+```
+and change: `BUNDLE_SIZE=2000`. We first hand you send 
+```
+BUNDLE_SIZE=2000
+```
+We found 2,000 measurements delivers files every 20-ish minutes that are about 100KB in size, which works well. 
+7. From the `DREAMassets/` directory, configure your environment by typing:
+```
+source env.sh
+```
+8. Type `screen` to [open a remote screen](https://kb.iu.edu/d/acuy) so that you don't need to maintain a connection to the RasPi. 
+9. Validate the you've updated your environment by typing: 
+```
+cd ~/DREAMassets
+env | grep BUNDLE
+```
+which should return `BUNDLE_SIZE=2000`. If not, run `source` again. 
+10. Run Streamer by typing: 
+```
+bin/tag_scanner.sh | bin/packet_parser.rb
+```
+11. Type `ctrl-a ctrl-d` to disconnect from the screen without stopping the Streamer. 
 12. Type `screen -r` to open the screen again. To permanantly end the Streamer, hit `ctrl-c` to stop the code and then type `exit` to terminate the screen. 
 
 --------
@@ -166,7 +240,7 @@ This should give you a response like `Connection 'soracom' (3cbecb73-2f6c-48f9-8
 
 3. Restart your Hub. 
 ```
-sudo shutdown -r now
+sudo reboot
 ```
 
 4. Put your Soracom SIM card in the USB dongle and plug it into your Hub.  You should have already registered the SIM card with Soracom when you completed **Prepare components** in the DREAM project.  
@@ -214,14 +288,21 @@ wlan0: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
         TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
 ```
 Your Hub now has two connections to the internet, both wifi and Soracom celluar. You need to make cell (`ppp0`) the default option.
-6. Run the following commands to grab and run Soracom's helper script. This will make Soracom cell the default internet connection on your Hub: 
 
+6. Run the following commands to grab and execute Soracom's helper script. This will make Soracom cell the default internet connection on your Hub. 
+
+First grab the ppp_route_metric script
 ```
-# grab the ppp_route_metric script
 sudo curl -o /etc/NetworkManager/dispatcher.d/90.set_ppp_route_metric https://soracom-files.s3.amazonaws.com/handson/90.set_ppp_route_metric
-# Put it in the set of network startup scripts on the Pi
+```
+
+Then put it in the set of network startup scripts on the Pi
+```
 sudo chmod +x /etc/NetworkManager/dispatcher.d/90.set_ppp_route_metric
-# run it
+```
+
+Finally, run it:
+```
 sudo /etc/NetworkManager/dispatcher.d/90.set_ppp_route_metric ppp0 up
 ```  
 
