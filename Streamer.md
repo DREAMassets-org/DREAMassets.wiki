@@ -27,12 +27,6 @@ Get the Ruby gem bundler that allows you to run Ruby on RasPi.
 sudo gem install bundler
 ```
 
-Make sure you're in the base directory for the project and install the ruby gems: 
-```
-cd ~/DREAMassets
-bundle install 
-```
-
 Get the [Bluez](http://www.bluez.org/) package that allows the Raspberry Pi to access its Bluetooth components. Bluez provides the commands `hcitool` and `hcidump` which are the main tools we use to interact with Bluetooth.  
 ```
 sudo apt-get install bluez bluez-hcidump -y
