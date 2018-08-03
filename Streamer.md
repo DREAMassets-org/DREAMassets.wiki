@@ -251,9 +251,8 @@ This should give you a response like `Connection 'soracom' (3cbecb73-2f6c-48f9-8
 sudo reboot
 ```
 
-5. SSH back into the Pi.
-6. Wait for the light on the SORACOM to go blue. 
-7. Run the command:
+5. Wait for the USB light to flash green and then `SSH` back into the Pi.
+6. Wait for the light on the SORACOM to go blue and then run the command:
 ```
 ifconfig
 ```  
@@ -303,7 +302,7 @@ First grab the ppp_route_metric script
 sudo curl -o /etc/NetworkManager/dispatcher.d/90.set_ppp_route_metric https://soracom-files.s3.amazonaws.com/handson/90.set_ppp_route_metric
 ```
 
-Then put it in the set of network startup scripts on the Pi
+Then update permissions: 
 ```
 sudo chmod +x /etc/NetworkManager/dispatcher.d/90.set_ppp_route_metric
 ```
@@ -346,6 +345,7 @@ traceroute to www.whatsmyip.com (104.25.36.116), 30 hops max, 60 byte packets
  ...
 ```
 
+Congrats :tada: You're now sending data via cell connection. Now you can get the Streamer working again. 
 
  
  
