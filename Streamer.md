@@ -82,10 +82,12 @@ At this point you'll have a directory called `DREAMassets/` with the contents of
 * **Configurator** is a ruby script, `configurator.rb` that enables you (the user) to identify a Tag ID, e.g., `D5:BB:5C:B3:0C:1C`.  
 
 ### Validate that the Scanner works
-Go into the `DREAMassets/` directory:
+Go into the `DREAMassets/` directory and install the ruby gems: 
 ```
-cd DREAMassets
+cd ~/DREAMassets
+bundle install 
 ```
+
 And run the Scanner script 
 ```
 ./bin/tag_scanner.sh
@@ -138,6 +140,10 @@ export GOOGLE_CREDENTIALS_JSON_FILE="./secrets/credentials.json"
 export BUNDLE_SIZE=15
 export LOG_LEVEL=DEBUG
 ```
+Change the `project` and `bucket` to your unique values. Make the directory:
+```  
+measurements
+```  
 Use `ctrl-x` to exit Pico and save your changes. 
 
 4. On your laptop, open the `Service Account Key` -- that's the JSON file with the Google key that you created in `Prepare components`.  
@@ -198,7 +204,7 @@ Hub ID, Tag ID, Temperature (F), X-acceleration (g), Y-acceleration (g), Z-accel
 ```
 pico env.sh
 ```
-and change: `BUNDLE_SIZE=2000`. We first hand you send 
+and change:   
 ```
 BUNDLE_SIZE=2000
 ```
@@ -238,12 +244,13 @@ sudo nmcli con add type gsm ifname "*" con-name soracom apn soracom.io user sora
 ```
 This should give you a response like `Connection 'soracom' (3cbecb73-2f6c-48f9-819a-3e233408d4a0) successfully added.`
 
-3. Restart your Hub. 
+3. Put your Soracom SIM card in the USB dongle and plug it into your Hub.  You should have already registered the SIM card with Soracom when you completed **Prepare components** in the DREAM project.  
+
+4. Restart your Hub. 
 ```
 sudo reboot
 ```
 
-4. Put your Soracom SIM card in the USB dongle and plug it into your Hub.  You should have already registered the SIM card with Soracom when you completed **Prepare components** in the DREAM project.  
 5. SSH back into the Pi.
 6. Wait for the light on the SORACOM to go blue. 
 7. Run the command:
