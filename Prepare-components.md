@@ -69,7 +69,11 @@ The `update` is like `git fetch` because it checks for differences, but doesn't 
 1. Sign up for the free trial of Google Cloud https://cloud.google.com/ 
 2. Validate your ability to store files in Google Cloud Storage by doing the quickstart tutorial:  
 https://console.cloud.google.com/getting-started?tutorial=storage_quickstart  
-3. In your browser, create a project in Google Cloud with the name `dream-assets-project`, where you'll store data. It will take a few minutes before your new project appears in the Console so be patient :coffee: (If you choose a different name, note that there might be a difference between the Project Name and the Project ID).
+3. In your browser, create a project in Google Cloud with the name 
+```
+dream-assets-project
+``` 
+where you'll store data. It will take a few minutes before your new project appears in the Console so be patient :coffee: (If you choose a different name, note that there might be a difference between the Project Name and the Project ID).
 4. Follow [Google's instructions](https://cloud.google.com/storage/docs/authentication#service_accounts) to create **Service account credentials** in JSON format for your Raspberry Pi. (Google's page includes instructions for many types of authentication, which we don't use in the DREAM Project -- just scroll down to `Service account credentials`.) 
   * Select `Service account key` -- this means that we're putting the key on a device (our Hub) as opposed to giving the key to a human user. 
   * For the `Service account name` enter `dream-rpi-to-cloud-service`.
