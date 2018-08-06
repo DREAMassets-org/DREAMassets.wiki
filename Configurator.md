@@ -12,7 +12,8 @@ By this point, you need to have set up the components of the DREAM Project per t
 ```
 ./bin/configurator.rb setup -s 10
 ```
-For the next 10 seconds, the Hub will scan for nearby Tags.
+For the next 10 seconds, the Hub will scan for nearby Tags.  
+_Debug:_ If you get an error, make sure that you're running `configurator.rb` from the `/DREAMassets/` folder and not the `/DREAMassets/bin/` folder. This is what the script expects. 
 
 2. Now place the Tags you're trying to identify as close as possible to the Hub. If the Tags touch the Hub, that's great. Again, run the command:
 ```

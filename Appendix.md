@@ -25,6 +25,17 @@ Here are the commands we used
 * `git push -u origin [new branch name]` tell Github in the cloud about my new local branch 
 * `git branch -d [new branch name` when I'm finished with my branch, I can delete it locally. Using `-d` is a safe delete -- Git checks whether I've merged my changes into the master. If not, it won't delete in case I've made a mistake. If I want to throw away a branch without merging changes, then I need to use `-D` to force the delete. 
 
+## Google Cloud
+* The command to count files and give the size of all files in a project:   
+```
+gsutil ls -lR gs://dream-assets-project/ | tail -n 1
+```
+* The command to switch between Google projects:   
+```
+gcloud config set project dream-assets-project-2 
+```
+
+
 ## Raspberry Pi
 RasPi runs Unix. By default, the Hostname is `raspberrypi`, the user login is `pi` and the password is `raspberry`. Change the password ASAP.
 

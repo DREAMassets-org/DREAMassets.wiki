@@ -223,9 +223,12 @@ bin/tag_scanner.sh | bin/packet_parser.rb
 
 --------
 
-### Soracom setup
+## Soracom setup
 
 Now that you've got Streamer working, you can add Soracom to send data via cellular conection instead of wifi.  
+
+The first thing you need to do is turn off the Hub's wifi connection and instead communicate via ethernet cable. 
+
 
 1. SSH into your Hub. Add the latest `network-manager` software: 
 ```
