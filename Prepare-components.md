@@ -13,6 +13,17 @@ You'll need to order the hardware and set it up, per the instructions below. You
 
 The DREAM project involves connecting to the internet so we strongly recommend using unique names and passwords and writing them down on paper. Definitely don't put any of your unique information on Github.  
 
+## Laptop
+This project expects that you're working from an Apple MacBook.   If you haven't done so already, you'll need to install software from the Terminal (iTerm):  
+```  
+brew install nmap
+```  
+If you want to check which packages you've already installed on your MacBook:  
+```
+brew list
+```
+
+
 ## Tags 
 Insert the battery and turn on the Tag. You can verify that the Tag is working by making the red LED indicator light blink.
 

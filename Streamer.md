@@ -27,6 +27,11 @@ Get the Ruby gem bundler that allows you to run Ruby on RasPi.
 sudo gem install bundler
 ```
 
+Get the latest `network-manager` software which we'll use for the cellular connection:   
+```  
+sudo apt-get install network-manager
+```  
+
 Get the [Bluez](http://www.bluez.org/) package that allows the Raspberry Pi to access its Bluetooth components. Bluez provides the commands `hcitool` and `hcidump` which are the main tools we use to interact with Bluetooth.  
 ```
 sudo apt-get install bluez bluez-hcidump -y
@@ -227,21 +232,15 @@ bin/tag_scanner.sh | bin/packet_parser.rb
 
 Now that you've got Streamer working, you can add Soracom to send data via cellular conection instead of wifi.  
 
-The first thing you need to do is turn off the Hub's wifi connection and instead communicate via ethernet cable. 
 
-
-1. SSH into your Hub. Add the latest `network-manager` software: 
-```
-sudo apt-get update && sudo apt-get install network-manager
-```
-2. Setup an APN (Access Point Name) for the SORACOM SIM to connect to the SORACOM mobile network
+1. Setup an APN (Access Point Name) for the SORACOM SIM to connect to the SORACOM mobile network
 
 ```
 sudo nmcli con add type gsm ifname "*" con-name soracom apn soracom.io user sora password sora
 ```
 This should give you a response like `Connection 'soracom' (3cbecb73-2f6c-48f9-819a-3e233408d4a0) successfully added.`
 
-3. Put your Soracom SIM card in the USB dongle and plug it into your Hub.  You should have already registered the SIM card with Soracom when you completed **Prepare components** in the DREAM project.  
+2. Put your Soracom SIM card in the USB dongle and plug it into your Hub.  You should have already registered the SIM card with Soracom when you completed **Prepare components** in the DREAM project.  
 
 4. Restart your Hub. 
 ```
@@ -294,17 +293,44 @@ Your Hub now has two connections to the internet, both wifi and Soracom celluar.
 
 6. Run the following commands to grab and execute Soracom's helper script. This will make Soracom cell the default internet connection on your Hub. 
 
-First grab the ppp_route_metric script
+# Note to selves: 
+## update this step by putting the right script in the Github in the first place -- don't keep downloading it separately.
+
+First grab the ppp_route_metric script _change this to copying the file to the right directory on the RasPi_
 ```
 sudo curl -o /etc/NetworkManager/dispatcher.d/90.set_ppp_route_metric https://soracom-files.s3.amazonaws.com/handson/90.set_ppp_route_metric
 ```
 
-Then update permissions: 
+Update permissions: 
 ```
 sudo chmod +x /etc/NetworkManager/dispatcher.d/90.set_ppp_route_metric
 ```
 
-Finally, run it:
+### Switch from wifi to cellular connectivity
+_These instructions are based on [this post](https://medium.com/@tzhenghao/how-to-ssh-into-your-raspberry-pi-with-a-mac-and-ethernet-cable-636a197d055)_
+
+Connect your RasPi to your MacBook via an [ethernet cable](https://images.homedepot-static.com/productImages/f2bf13a5-4cf1-4e51-a4a1-80c64bd7a78c/svn/commercial-electric-ethernet-cables-575684-3-64_1000.jpg) and a [Thunderbolt converter](https://www.downloads.netgear.com/files/answer_media/images/30009/1.png). 
+
+Ensure that your RasPi is powered up.
+
+On your MacBook, go to `System Preferences` -> `Sharing`. 
+
+In `Sharing`, select `Thunderbolt Ethernet` and then `Internet Sharing`. You'll need to confirm that you want to do this, so click `Start`. 
+
+Now go to `System Preferences` -> `Network` to confirm that everything is setup properly. `Configure IPv4` should be set to `Using DHCP` by default and `Status` should be **`Connected`**. 
+
+Use Terminal on your MacBook and type `ifconfig` which should include `bridge100`. Note, you should still be on your MacBook; don't try to SSH into the RasPi just yet. 
+
+_Debug_: If you don't see `bridge100` then you might not have enabled `Internet Sharing` on your MacBook so go back and double check. 
+
+In `bridge100` under the `inet` field you'll see the IP address of the subnetwork created by your MacBook:
+```
+inet 192.168.2.1 netmask 0xffffff00 broadcast 192.168.2.255
+```
+
+
+
+You're now ready to run on Soracom cellular connectivity:
 ```
 sudo /etc/NetworkManager/dispatcher.d/90.set_ppp_route_metric ppp0 up
 ```  
