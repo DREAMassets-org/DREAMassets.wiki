@@ -36,11 +36,12 @@ gcloud config set project dream-assets-project-2
 ```
 
 
-## Raspberry Pi
+## Unix and Raspberry Pi
 RasPi runs Unix. By default, the Hostname is `raspberrypi`, the user login is `pi` and the password is `raspberry`. Change the password ASAP.
 
 Useful commands:  
 * `raspi-config` loads the configuration menu where I can toggle between a GUI and CLI on start.  
+* At one point, I was able to SSH into the RasPi from one terminal, but not another. If this happens, I can use `ifconfig` to get the IP address for the RasPi. Instead of `ssh pi@sueno.local` I can then use `ssh pi@10.4.8.171`.    
 * I got the RasPi NOOBS setup from [here](https://www.raspberrypi.org/help/noobs-setup/2/) and the SD Card interface from [here](https://www.sdcard.org/downloads/formatter_4/eula_mac/index.html). NOOBS is more than 1GB so it takes hours to download :/ 
 * I can control wifi networks and even use my phone as a wifi hotspot to make a bridge between my laptop and the RasPi. Here's the file on the RasPi that controls Wifi:
 
