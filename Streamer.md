@@ -32,12 +32,18 @@ Get the curses library for Ruby:
 sudo apt-get install libncurses5-dev libncursesw5-dev ruby-dev -y
 ```
 
+Get glib2.0, Google Cloud and BLE libraries for Python: 
+```
+sudo apt-get install libglib2.0-dev -y
+sudo pip install google-cloud-storage
+sudo pip install bluepy
+```
+
 Get the latest `network-manager` software which we'll use for the cellular connection:   
 ```  
 sudo apt-get install network-manager
 ```  
-
-## The connection still breaks when installing network manager -- is this a problem? If not, just note for the audience. 
+_Debug:_ Note that this script restarts the network service, so it might hang and kick you off the network. If the script looks like it stalls and you hit the `Enter` key and nothing happens, then you should power cycle the RasPi. When you run that command again, the RasPi should respond that `network-manager` is up to date and not install anything.  
 
 Get the [Bluez](http://www.bluez.org/) package that allows the Raspberry Pi to access its Bluetooth components. Bluez provides the commands `hcitool` and `hcidump` which are the main tools we use to interact with Bluetooth.  
 ```
@@ -56,11 +62,10 @@ Go into the `DREAMassets/` directory and install the ruby gems:
 cd ~/DREAMassets
 bundle install 
 ```
-### Congrats! You've installed all the libraries and packages for hte DREAM project
-
-At this point you'll have a directory called `DREAMassets/` with the contents of the github repo. The files in the `/bin/` folder are executable binaries, which rely upon the files in the `/lib/` and `/secrets/` folders. Here's how the binaries work:  
+### Congrats! You've installed all the libraries and packages for the DREAM project
+At this point you can start running commands. You'll have a directory called `DREAMassets/` with the contents of the github repo. The files in the `/bin/` folder are executable binaries, which rely upon the files in the `/lib/` and `/secrets/` folders. Here's how the binaries work:  
 * **Scanner** is a unix bash script, `tag_scanner.sh`, that runs Bluez commands `hcitool` and `hcidump`. For each BLE advertising packet Scanner outputs a JSON with a `timestamp` and `data packet`.  
-* **Parser** is a ruby script, `packet_parser.rb`, that gets JSONs from Scanner which Parser then parses, bundles, and sends data to the cloud. 
+* **Collector** is a python script, `dream_collector.py`, that gathers, parses, and bundles data packets from Tags. It then sends full bundles to Google Cloud. 
 * **Configurator** is a ruby script, `configurator.rb` that enables you (the user) to identify a Tag ID, e.g., `D5:BB:5C:B3:0C:1C`.  
 
 #### Validate that the Scanner works
