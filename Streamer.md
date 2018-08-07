@@ -27,15 +27,43 @@ Get the Ruby gem bundler that allows you to run Ruby on RasPi.
 sudo gem install bundler
 ```
 
+Get the curses library for Ruby:
+```
+sudo apt-get install libncurses5-dev libncursesw5-dev ruby-dev -y
+```
+
 Get the latest `network-manager` software which we'll use for the cellular connection:   
 ```  
 sudo apt-get install network-manager
 ```  
 
+## The connection still breaks when installing network manager -- is this a problem? If not, just note for the audience. 
+
 Get the [Bluez](http://www.bluez.org/) package that allows the Raspberry Pi to access its Bluetooth components. Bluez provides the commands `hcitool` and `hcidump` which are the main tools we use to interact with Bluetooth.  
 ```
 sudo apt-get install bluez bluez-hcidump -y
 ```
+
+In the root directory of your RasPi, clone the git the repository:
+
+```
+cd ~
+git clone https://github.com/DREAMassets-org/DREAMassets.git
+```
+
+Go into the `DREAMassets/` directory and install the ruby gems: 
+```
+cd ~/DREAMassets
+bundle install 
+```
+### Congrats! You've installed all the libraries and packages for hte DREAM project
+
+At this point you'll have a directory called `DREAMassets/` with the contents of the github repo. The files in the `/bin/` folder are executable binaries, which rely upon the files in the `/lib/` and `/secrets/` folders. Here's how the binaries work:  
+* **Scanner** is a unix bash script, `tag_scanner.sh`, that runs Bluez commands `hcitool` and `hcidump`. For each BLE advertising packet Scanner outputs a JSON with a `timestamp` and `data packet`.  
+* **Parser** is a ruby script, `packet_parser.rb`, that gets JSONs from Scanner which Parser then parses, bundles, and sends data to the cloud. 
+* **Configurator** is a ruby script, `configurator.rb` that enables you (the user) to identify a Tag ID, e.g., `D5:BB:5C:B3:0C:1C`.  
+
+#### Validate that the Scanner works
 Validate that your Raspberry Pi can stream BLE advertising packets. Bluez streams packets by running two commands simultaneously: `hcitool` and `hcidump`. In terminal, open two consoles on the Pi.  In the first console, start up a BLE scanner:
 
 ```
@@ -67,27 +95,8 @@ The `hcidump` command spews out the advertising data packets for the BLE devices
 ```
 Congrats! :tada: You've validated your ability to stream BLE advertising packets on your Raspberry Pi. Again, You can `ctrl-c` to stop the output.
 
-## Get the code for DREAM 
 
-In the root directory of your RasPi, clone the git the repository:
-
-```
-git clone https://github.com/DREAMassets-org/DREAMassets.git
-```
-
-At this point you'll have a directory called `DREAMassets/` with the contents of the github repo. The files in the `/bin/` folder are executable binaries, which rely upon the files in the `/lib/` and `/secrets/` folders. Here's how the binaries work:  
-* **Scanner** is a unix bash script, `tag_scanner.sh`, that runs Bluez commands `hcitool` and `hcidump`. For each BLE advertising packet Scanner outputs a JSON with a `timestamp` and `data packet`.  
-* **Parser** is a ruby script, `packet_parser.rb`, that gets JSONs from Scanner which Parser then parses, bundles, and sends data to the cloud. 
-* **Configurator** is a ruby script, `configurator.rb` that enables you (the user) to identify a Tag ID, e.g., `D5:BB:5C:B3:0C:1C`.  
-
-### Validate that the Scanner works
-Go into the `DREAMassets/` directory and install the ruby gems: 
-```
-cd ~/DREAMassets
-bundle install 
-```
-
-And run the Scanner script 
+Now you can run the Scanner script for the DREAM project
 ```
 ./bin/tag_scanner.sh
 ``` 
@@ -100,7 +109,7 @@ You'll see output like this:
 { "timestamp": "2018-07-30 22:43:57.493134", "packet_data": "043E2102010301780CD4FB91F91502010411FF590001000300030020043AF9DDFF82FCB8" }
 ```  
 
-The `tag_scanner` outputs more slowly than `hcidump` because `hcidump` outputs every BLE packet whereas `tag_scanner` only outputs packets from Tags.  Again, use `ctrl-c` to stop the scanner.  
+The `tag_scanner` outputs more slowly than `hcidump` because `hcidump` outputs _every_ BLE packet whereas `tag_scanner` _only_ outputs packets from Tags.  Again, use `ctrl-c` to stop the scanner.  
 
 _Debug_: If there's no output, then one issue might be that you don't have any Tags turned on and located near to the Hub.  
 

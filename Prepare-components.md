@@ -48,7 +48,7 @@ It's tedious to have to use the monitor, keyboard, and mouse to interact with th
 4. Under the `System` tab: 
   * Click `Change Password` and put a unique **Hub password**.
   * Click `Hostname` and put a unique name, which we call the **Hub name**. Throughout this project we use `sueño` as our Hub name; your Hub name should be unique. 
-  * Keep auto login enabled and the user as `pi`
+  * **Turn off auto login enabled** so that the RasPi doesn't get hacked. For simplicity, keep the user as `pi`.
 5. Select the `Interfaces` tab:
   * Click `Enable` for SSH.
 6. Select the `Localisation` tab:
