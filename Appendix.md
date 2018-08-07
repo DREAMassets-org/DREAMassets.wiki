@@ -42,6 +42,27 @@ RasPi runs Unix. By default, the Hostname is `raspberrypi`, the user login is `p
 Useful commands:  
 * `raspi-config` loads the configuration menu where I can toggle between a GUI and CLI on start.  
 * I got the RasPi NOOBS setup from [here](https://www.raspberrypi.org/help/noobs-setup/2/) and the SD Card interface from [here](https://www.sdcard.org/downloads/formatter_4/eula_mac/index.html). NOOBS is more than 1GB so it takes hours to download :/ 
+* I can control wifi networks and even use my phone as a wifi hotspot to make a bridge between my laptop and the RasPi. Here's the file on the RasPi that controls Wifi:
+
+```
+cd /etc/wpa_supplicant
+sudo pico wpa_supplicant.conf 
+```  
+That file is:
+```
+
+ctrl_interface=DIR=/var/run/wpa_supplicant GROUP=netdev
+update_config=1
+country=US
+
+network={
+        ssid="Carbon Five"
+        psk="single-pasta-break"
+        key_mgmt=WPA-PSK
+}
+
+```
+
 
 ## Secrets
 The secrets folder holds my unique keys. Don't publish these. 
