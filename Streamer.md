@@ -130,7 +130,7 @@ You'll need to enter your unique personal variables into `DREAMassets/secrets/cr
 
 **Put your account details in your Raspberry Pi**  
 
-1. In a terminal on your MacBook, navigate to where you have your Google key JSON. The name will be something like `dream-assets-aabb7788ee5f.json`. Copy that JSON file to the `DREAMassets/secrets/` folder on your RasPi:  
+1. In a terminal on your MacBook, navigate to where you have your Google key JSON. The name will be something like `dream-assets-aabb7788ee5f.json`. Copy that JSON file to the `DREAMassets/secrets/` folder on your RasPi -- be sure to change `sueno` to your `hostname`:  
 ```  
 scp dream-assets-aabb7788ee5f.json pi@sueno.local:~/DREAMassets/secrets
 ```  
@@ -154,29 +154,23 @@ SECRETS = {
 
 Use `ctrl-x` to exit Pico and save your changes. 
 
-3. Navigate back to the `DREAMassets/` directory to run the Collector. Start with a quick 10-second test with a bundle size of 20 data packets and print measurements to the console as they are collected (`-v`) : 
+3. Navigate back to the `DREAMassets/` directory to run the Collector. Start with a quick 15-second test with a bundle size of 10 data packets and print measurements to the console as they are collected (`-v`) : 
 
 ```
-sudo bin/dream_collector.py -t 10 -b 20
+cd ~/DREAMassets
+sudo bin/dream_collector.py -t 15 -b 10 -v
+```
+You should get output like: 
+
+```
+{"z_acc": 0.1865234375, "temperature": 71.00226435438944, "timestamp": 1533687870.394777, "hub_id": "sueno", "rssi": -82, "y_acc": -0.97314453125, "x_acc": -0.0380859375, "tag_id": "d5bb5cb30c1c"}
+{"z_acc": 1.04736328125, "temperature": 72.73287806631323, "timestamp": 1533687870.445626, "hub_id": "sueno", "rssi": -65, "y_acc": 0.0107421875, "x_acc": 0.02587890625, "tag_id": "f991fbd40c78"}
+{"z_acc": -1.00390625, "temperature": 73.3528798634199, "timestamp": 1533687870.615783, "hub_id": "sueno", "rssi": -63, "y_acc": 0.02490234375, "x_acc": 0.06591796875, "tag_id": "e24b5296f2b3"}
+{"z_acc": 1.04345703125, "temperature": 72.68974750651451, "timestamp": 1533687870.652996, "hub_id": "sueno", "rssi": -87, "y_acc": 0.02197265625, "x_acc": 0.0390625, "tag_id": "e1756f50ebe2"}
 ```
 
+4. On your laptop, go to the Google Cloud Storage Console, navigate to your `dream-assets-bucket` and open the `measurements` folder. Hit `REFRESH BUCKET`. Within about 1 minute you should see data files begin to populate.  
 
-### Send your tag data to Google Cloud 
-1. From the `DREAMassets/` directory on the RasPi, configure your environment by typing:
-```
-source env.sh
-```
-2. Validate the you've updated your environment by typing:
-```
-env | grep BUNDLE
-```
-which should return `BUNDLE_SIZE=15`.
-3. Run Streamer by typing:  
-```
-bin/tag_scanner.sh | bin/packet_parser.rb
-```
-4. On your laptop, in the Google Cloud Storage Console, navigate to your `dream-assets-bucket` and open the `measurements` folder. Hit `REFRESH BUCKET`. Within about 1 minute you should see data files begin to populate.  
-5. Once the files appear, hit ctrl-c to stop streaming data. 
 6. In your Google Console, click on a .csv file and open the file, which should look like this:
 
 ```
@@ -192,34 +186,13 @@ Hub ID, Tag ID, Temperature (F), X-acceleration (g), Y-acceleration (g), Z-accel
 ```
 
 
-:tada: Congrats! You've built the Streamer! Now let's get the Streamer set up to operate for a while.  
+:tada: Congrats! You've built the Collector! Now let's get the Streamer set up to operate for a while.  
 
-6. The Hub aggregates data packets from the Tags into a Bundle because it can't relay each packet individually to the Cloud. For testing purposes, we kept the bundle small, `BUNDLE_SIZE=15`. Now, you need to increase the bundle size: 
-```
-pico env.sh
-```
-and change:   
-```
-BUNDLE_SIZE=2000
-```
-We found 2,000 measurements delivers files every 20-ish minutes that are about 100KB in size, which works well. 
-7. From the `DREAMassets/` directory, configure your environment by typing:
-```
-source env.sh
-```
-8. Type `screen` to [open a remote screen](https://kb.iu.edu/d/acuy) so that you don't need to maintain a connection to the RasPi. 
-9. Validate the you've updated your environment by typing: 
-```
-cd ~/DREAMassets
-env | grep BUNDLE
-```
-which should return `BUNDLE_SIZE=2000`. If not, run `source` again. 
-10. Run Streamer by typing: 
-```
-bin/tag_scanner.sh | bin/packet_parser.rb
-```
-11. Type `ctrl-a ctrl-d` to disconnect from the screen without stopping the Streamer. 
-12. Type `screen -r` to open the screen again. To permanantly end the Streamer, hit `ctrl-c` to stop the code and then type `exit` to terminate the screen. 
+## leaving off here Tue Aug 7th 5.30pm
+
+6. 
+
+## add instructions for `screen` alternative
 
 --------
 
