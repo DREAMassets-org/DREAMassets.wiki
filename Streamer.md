@@ -119,66 +119,47 @@ The `tag_scanner` outputs more slowly than `hcidump` because `hcidump` outputs _
 _Debug_: If there's no output, then one issue might be that you don't have any Tags turned on and located near to the Hub.  
 
 ### Enter your unique personal variables 
-You'll need to enter your unique personal variables into two files, `DREAMassets/env.sh` and `DREAMassets/secrets/credentials.json` on your RasPi to send your data to your personal Google Cloud account. To get you started, we've included `example` files for you to edit. 
+You'll need to enter your unique personal variables into `DREAMassets/secrets/credentials.json` on your RasPi to send your data to your personal Google Cloud account. To get you started, we've included `example` files for you to edit. 
 
-**First get set up your Google Cloud Storage account:**  
-1. In the browser on your laptop, open your [Google Cloud Storage Console](https://console.cloud.google.com/storage/browser/) and select the project you created, `dream-assets-project`. 
-2. Click `CREATE BUCKET`. Name your bucket `dream-assets-bucket` and select `Regional` as your storage class. Then click `CREATE`. 
-3. Click on your `dream-assets-bucket` and then `Create folder`. Name your new folder `measurements`, which is also called the `measurements` directory.  
+**Create a bucket and folder in your Google Cloud Storage account:** 
+ 
+1. You should have already setup your Google Cloud project, per [the instructions](https://github.com/DREAMassets-org/DREAMassets/wiki/Prepare-components#cloud) in Prepare components. Locate the `.JSON` file you created with you `Service account key` since you'll need it soon.   
+2. In the browser on your laptop, open your [Google Cloud Storage Console](https://console.cloud.google.com/storage/browser/) and select the project you created, `dream-assets-project`. 
+3. Click `CREATE BUCKET`. Name your bucket `dream-assets-bucket` and select `Regional` as your storage class. Then click `CREATE`. 
+4. Click on your `dream-assets-bucket` and then `Create folder`. Name your new folder `measurements`, which is also called the `measurements` directory.  
 
-**Then set up your Raspberry Pi**  
-1. Make sure that you're still SSH'd into your RasPi
-2. Rename the environment file so that it's no longer an example. Run the command: 
+**Put your account details in your Raspberry Pi**  
+
+1. In a terminal on your MacBook, navigate to where you have your Google key JSON. The name will be something like `dream-assets-aabb7788ee5f.json`. Copy that JSON file to the `DREAMassets/secrets/` folder on your RasPi:  
+```  
+scp dream-assets-aabb7788ee5f.json pi@sueno.local:~/DREAMassets/secrets
+```  
+
+2. SSH into your RasPi and navigate to the `DREAMassets/secrets/` folder, rename the environment file and update it with your unique details:
 ```
-mv env.example.sh env.sh
-``` 
-3. Edit the environment file and replace the three `bogus` values with the real values for your Google Cloud Storage that you just created. Run the command: 
-
-```
-pico env.sh
+mv environment.example.py environment.py
+pico environment.py
 ```
 
-which should open a screen like this: 
+which opens a screen like this: 
 
 ```  
-# This is an example environment file. All values are bogus. You need to replace them. 
-# You must replace these bogus values with real values in order for the DREAM project to work. 
-export GOOGLE_PROJECT_ID=bogus-project-ID
-export GOOGLE_BUCKET=bogus-bucket
-export GOOGLE_DIRECTORY=bogus-directory
-# This environmental file looks for you credentials.json in the /secrets folder to get the key to your Service account in Google Cloud Storage. 
-export GOOGLE_CREDENTIALS_JSON_FILE="./secrets/credentials.json"
-
-# optionals
-export BUNDLE_SIZE=15
-export LOG_LEVEL=DEBUG
+SECRETS = {
+    'GOOGLE_PROJECT_ID': 'my-google-project-id',
+    'GOOGLE_BUCKET': 'my-google-bucket',
+    'GOOGLE_DIRECTORY': 'my-google-bucket-directory',
+    'GOOGLE_CREDENTIALS_JSON_FILE': './secrets/my-google-credentials.json'
+}
 ```
-Change the `project` and `bucket` to your unique values. Make the directory:
-```  
-measurements
-```  
+
 Use `ctrl-x` to exit Pico and save your changes. 
 
-4. On your laptop, open the `Service Account Key` -- that's the JSON file with the Google key that you created in `Prepare components`.  
-5. From the `DREAMassets/` directory on the RasPi, navigage to the secrets folder: 
-```
-cd secrets
-``` 
+3. Navigate back to the `DREAMassets/` directory to run the Collector. Start with a quick 10-second test with a bundle size of 20 data packets and print measurements to the console as they are collected (`-v`) : 
 
-and remove the example credentials file since it's just a placeholder:
 ```
-rm credentials.example.json
+sudo bin/dream_collector.py -t 10 -b 20
 ```
- 
-6. Create your credentials file 
-```
-touch credentials.json
-``` 
-and then edit that file using:
-```
-pico credentials.json
-``` 
-7. Copy overthe contents your Google key and paste them into `credentials.json`. Be careful not to add any extra characters (e.g., spaces or carriage returns) since that will break the project. 
+
 
 ### Send your tag data to Google Cloud 
 1. From the `DREAMassets/` directory on the RasPi, configure your environment by typing:
