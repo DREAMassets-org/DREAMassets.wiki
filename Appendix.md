@@ -41,6 +41,22 @@ RasPi runs Unix. By default, the Hostname is `raspberrypi`, the user login is `p
 
 Useful commands:  
 * `raspi-config` loads the configuration menu where I can toggle between a GUI and CLI on start.  
+* Use `history` to see a list of all the commands I executed
+* Eng a command with `&` to run it in the background 
+* Use `fg` to bring a background proess to the foreground
+* Use `ps -ef` to see all the processes happening
+* End a command with `> file.txt` to pump the output into a file
+* End a command with `|` (pipe) to direct the output into another command
+* End a command with `| grep <search term>` to filter the output of a command for only the lines containing the search term.  
+* Use `sudo` to get the privelges of a superuser -- this is a safety mechanism to do powerful things like kill programs.
+* Use `sudo kill -HUP <process number>` to kill a program with a specific process number 
+* Use `cat` to output a file to the terminal
+* Use `tail` and `tail -f` to see the last 10 lines of a file.
+* Use `head` to see the first 10 lines of a file. 
+* Best practice is to put executable binary files in the `/bin/` folder, libraries in the `/lib/` folder, and logs in the `/logs/` folder.  
+* To exit try typing `ctrl-c` or `q` or `exit`. 
+* To delete a line, type `ctrl-a ctrl-k`. 
+* For help type `man <command name>` to see how a command works. Also, Google the command name :) 
 * At one point, I was able to SSH into the RasPi from one terminal, but not another. If this happens, I can use `ifconfig` to get the IP address for the RasPi. Instead of `ssh pi@sueno.local` I can then use `ssh pi@10.4.8.171`.    
 * I got the RasPi NOOBS setup from [here](https://www.raspberrypi.org/help/noobs-setup/2/) and the SD Card interface from [here](https://www.sdcard.org/downloads/formatter_4/eula_mac/index.html). NOOBS is more than 1GB so it takes hours to download :/ 
 * I can control wifi networks and even use my phone as a wifi hotspot to make a bridge between my laptop and the RasPi. Here's the file on the RasPi that controls Wifi:

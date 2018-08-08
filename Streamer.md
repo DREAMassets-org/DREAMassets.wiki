@@ -27,11 +27,6 @@ Get the Ruby gem bundler that allows you to run Ruby on RasPi.
 sudo gem install bundler
 ```
 
-Get the curses library for Ruby:
-```
-sudo apt-get install libncurses5-dev libncursesw5-dev ruby-dev -y
-```
-
 Get glib2.0, Google Cloud and BLE libraries for Python: 
 ```
 sudo apt-get install libglib2.0-dev -y
@@ -189,6 +184,76 @@ Hub ID, Tag ID, Temperature (F), X-acceleration (g), Y-acceleration (g), Z-accel
 
 
 :tada: Congrats! You've built the Collector! Now let's get the Streamer set up to operate for a while.  
+
+We originally had this run in steady-state mode using `screen`, but we changed it to a background process since that's best for Cassia. 
+
+#### Background version
+1. Verify that you aren't already running the dream catcher
+```
+ps -ef | grep python
+```
+
+2. Run the dream catcher with a bundle size of 2000 data packets `-b 2000` in the backgroud `&` and include verbose output `-v` to validate that it launched correctly.
+```
+cd ~/DREAMassets
+sudo ./bin/dream_collector.py -b 2000 -v &
+```
+3. Close the terminal window and then SSH in again to validate the process is running
+```
+ps -ef | grep python
+```
+
+4. After a while, check the log file to validate that the Hub is sending data to the Cloud. The `f` makes the tail of the file stream continuously.
+```
+tail -f ~/DREAMassets/logs/dream_assets.log
+```
+Use `ctrl-c` to exit `tail`. 
+
+5. Turn off the dream collector completely. First get the process number
+```
+ps -ef | grep python
+```
+and then use kill hangup to end the process: 
+```
+sudo kill -HUP <process number>
+```
+
+#### Screen version
+1. Verify that no screens are already open
+```
+screen -ls
+```
+
+2. Launch a screen
+```
+screen
+```
+
+3. Navigate to the `DREAMassets` directory and launch the dream collector
+```
+cd ~/DREAMassets
+sudo bin/dream_collector.py -b 2000 -v
+```
+
+4. Disconnect from the screen 
+```
+ctrl-d ctrl-a
+```
+
+5. Reconnect to the screen, as needed
+```
+screen -r
+```
+
+6. Shut down the screen
+```
+exit
+```
+
+
+
+
+
 
 ## leaving off here Tue Aug 7th 5.30pm
 
