@@ -38,7 +38,8 @@ Get the latest `network-manager` software which we'll use for the cellular conne
 ```  
 sudo apt-get install network-manager
 ```  
-_Debug:_ Note that this script restarts the network service, so it might hang and kick you off the network. If the script looks like it stalls and you hit the `Enter` key and nothing happens, then you should power cycle the RasPi. When you run that command again, the RasPi should respond that `network-manager` is up to date and not install anything.  
+_Debug:_ Note that this script restarts the network service, so it might hang and kick you off the network. We found this happens around the `Processing triggers for systemd (232-25+deb9u4) ...` command which generates the error `packet_write_wait: Connection to fe80::e7ce:b075:8c67:5311%en0 port 22: Broken pipe`.  
+If the script looks like it stalls and you hit the `Enter` key and nothing happens, then you should power cycle the RasPi. When you run that command again, the RasPi should respond that `network-manager` is up to date and not install anything.  
 
 Get the [Bluez](http://www.bluez.org/) package that allows the Raspberry Pi to access its Bluetooth components. Bluez provides the commands `hcitool` and `hcidump` which are the main tools we use to interact with Bluetooth.  
 ```
@@ -187,7 +188,7 @@ Hub ID, Tag ID, Temperature (F), X-acceleration (g), Y-acceleration (g), Z-accel
 
 We originally had this run in steady-state mode using `screen`, but we changed it to a background process since that's best for Cassia. 
 
-#### Background version
+#### Run the dream collector in the background using `&` 
 1. Verify that you aren't already running the dream catcher
 ```
 ps -ef | grep python
@@ -218,7 +219,7 @@ and then use kill hangup to end the process:
 sudo kill -HUP <process number>
 ```
 
-#### Screen version
+#### Run the dream collector in the background using `screen` 
 1. Verify that no screens are already open
 ```
 screen -ls
@@ -250,18 +251,7 @@ screen -r
 exit
 ```
 
-
-
-
-
-
-## leaving off here Tue Aug 7th 5.30pm
-
-6. 
-
-## add instructions for `screen` alternative
-
---------
+-------
 
 ## Soracom setup
 
@@ -326,56 +316,28 @@ wlan0: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
 ```
 Your Hub now has two connections to the internet, both wifi and Soracom celluar. You need to make cell (`ppp0`) the default option.
 
+_Debug_: If you have trouble SSH'ing into your Hub using `ssh pi@sueno.local` you can use the LAN IP address -- in the example above that's `inet 10.4.8.68`. So you could `ssh pi@10.4.8.68`.  There's a mapping from `sueno.local` to `10.4.8.68` that sometimes breaks, so by going direct to IP address, you can work around the problem.  
+
 6. Run the following commands to grab and execute Soracom's helper script. This will make Soracom cell the default internet connection on your Hub. 
 
-# Note to selves: 
-## update this step by putting the right script in the Github in the first place -- don't keep downloading it separately.
-
-First grab the ppp_route_metric script _change this to copying the file to the right directory on the RasPi_
 ```
-sudo curl -o /etc/NetworkManager/dispatcher.d/90.set_ppp_route_metric https://soracom-files.s3.amazonaws.com/handson/90.set_ppp_route_metric
-```
-
-Update permissions: 
-```
+cd ~/DREAMassets
+# Copy the ppp_route_metric script from the repo to the system startup directory
+sudo cp soracom/90.set_ppp_route_metric /etc/NetworkManager/dispatcher.d/
+# Make it executable
 sudo chmod +x /etc/NetworkManager/dispatcher.d/90.set_ppp_route_metric
-```
-
-### Switch from wifi to cellular connectivity
-_These instructions are based on [this post](https://medium.com/@tzhenghao/how-to-ssh-into-your-raspberry-pi-with-a-mac-and-ethernet-cable-636a197d055)_
-
-Connect your RasPi to your MacBook via an [ethernet cable](https://images.homedepot-static.com/productImages/f2bf13a5-4cf1-4e51-a4a1-80c64bd7a78c/svn/commercial-electric-ethernet-cables-575684-3-64_1000.jpg) and a [Thunderbolt converter](https://www.downloads.netgear.com/files/answer_media/images/30009/1.png). 
-
-Ensure that your RasPi is powered up.
-
-On your MacBook, go to `System Preferences` -> `Sharing`. 
-
-In `Sharing`, select `Thunderbolt Ethernet` and then `Internet Sharing`. You'll need to confirm that you want to do this, so click `Start`. 
-
-Now go to `System Preferences` -> `Network` to confirm that everything is setup properly. `Configure IPv4` should be set to `Using DHCP` by default and `Status` should be **`Connected`**. 
-
-Use Terminal on your MacBook and type `ifconfig` which should include `bridge100`. Note, you should still be on your MacBook; don't try to SSH into the RasPi just yet. 
-
-_Debug_: If you don't see `bridge100` then you might not have enabled `Internet Sharing` on your MacBook so go back and double check. 
-
-In `bridge100` under the `inet` field you'll see the IP address of the subnetwork created by your MacBook:
-```
-inet 192.168.2.1 netmask 0xffffff00 broadcast 192.168.2.255
-```
-
-
-
-You're now ready to run on Soracom cellular connectivity:
-```
+# run it
 sudo /etc/NetworkManager/dispatcher.d/90.set_ppp_route_metric ppp0 up
-```  
+```
 
 7. Reboot your Hub. When it restarts, cell will be the default.
 ```  
 sudo reboot
 ```
 
-8. SSH back into your Hub. Your regular command `ssh pi@sueño.local` will still work because the Hub is both on cell and wifi.  
+8. SSH back into your Hub. Your regular command `ssh pi@sueño.local` will still work because the Hub is both on cell and wifi.    
+_Debug_: If this doesn't work, use the IP address -- detailed previously. 
+
 9. Validate that Soracom cell is the default internet connection by checking that the `ppp0` is listed first in your routing table. Run the command: 
 ```
 route -n
@@ -390,7 +352,7 @@ Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
 ```
 
 
-At this point you should be on the network via SORACOM.  You can also check using `traceroute`.  The first hop for SORACOM (during our testing phase) was an Amazon system.  Notice the high latency... more proof that you're on a cell network.
+At this point you should be on the network via SORACOM.  You can also check using `traceroute fast.com` or your favorite website.  The first hop for SORACOM will be to `amazonaws` since that's who Soracom is routing through (at least as of Aug 2018).  Notice the high latency... more proof that you're on a cell network.
 
 ```
 traceroute www.whatsmyip.com
@@ -403,7 +365,7 @@ traceroute to www.whatsmyip.com (104.25.36.116), 30 hops max, 60 byte packets
  ...
 ```
 
-Congrats :tada: You're now sending data via cell connection. Now you can get the Streamer working again. 
+Congrats :tada: You're now sending data via cell connection. Now you can get the dream collector working again, per the instructions above. 
 
  
  
