@@ -62,7 +62,7 @@ Go into the `DREAMassets/` directory and install the ruby gems:
 cd ~/DREAMassets
 bundle install 
 ```
-### Congrats! You've installed all the libraries and packages for the DREAM project
+### Congrats! :tada: You've installed all the libraries and packages for the DREAM project
 At this point you can start running commands. You'll have a directory called `DREAMassets/` with the contents of the github repo. The files in the `/bin/` folder are executable binaries, which rely upon the files in the `/lib/` and `/secrets/` folders. Here's how the binaries work:  
 * **Scanner** is a unix bash script, `tag_scanner.sh`, that runs Bluez commands `hcitool` and `hcidump`. For each BLE advertising packet Scanner outputs a JSON with a `timestamp` and `data packet`.  
 * **Collector** is a python script, `dream_collector.py`, that gathers, parses, and bundles data packets from Tags. It then sends full bundles to Google Cloud. 
@@ -98,7 +98,7 @@ The `hcidump` command spews out the advertising data packets for the BLE devices
 2018-07-30 22:10:12.608440 > 04 3E 19 02 01 04 01 89 A5 E3 30 B4 18 0D 02 01 06 09 08 4E 65 73 74 20 43 61 6D A5
 ...
 ```
-Congrats! :tada: You've validated your ability to stream BLE advertising packets on your Raspberry Pi. Again, You can `ctrl-c` to stop the output.
+Congrats! You've validated your ability to stream BLE advertising packets on your Raspberry Pi. Again, You can `ctrl-c` to stop the output.
 
 
 Now you can run the Scanner script for the DREAM project
@@ -117,6 +117,8 @@ You'll see output like this:
 The `tag_scanner` outputs more slowly than `hcidump` because `hcidump` outputs _every_ BLE packet whereas `tag_scanner` _only_ outputs packets from Tags.  Again, use `ctrl-c` to stop the scanner.  
 
 _Debug_: If there's no output, then one issue might be that you don't have any Tags turned on and located near to the Hub.  
+
+_Debug_: If the output sputters out slowly, you might need to turn off duplicate suppression for `hcitool` using the `--duplicates` command. 
 
 ### Enter your unique personal variables 
 You'll need to enter your unique personal variables into `DREAMassets/secrets/credentials.json` on your RasPi to send your data to your personal Google Cloud account. To get you started, we've included `example` files for you to edit. 
