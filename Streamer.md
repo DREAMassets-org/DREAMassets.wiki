@@ -367,5 +367,140 @@ traceroute to www.whatsmyip.com (104.25.36.116), 30 hops max, 60 byte packets
 
 Congrats :tada: You're now sending data via cell connection. Now you can get the dream collector working again, per the instructions above. 
 
+
+-------
+
+## Cassia setup
+
+Now that you've got Streamer working on RasPi with Soracom, you can get it running on a Cassia. 
+
+The following is basically a transcription of the Cassia setup documentation [seen here](http://www.cassianetworks.com/wp-content/uploads/2017/10/Cassia-S1000-S1100-X1000-Quick-Start-Guide.pdf) and in the instructional PDF called `3rd Party Application Deployment Instructions` that Cassia emailed us.  
+
+### Instructions using an Ethernet cable setup (with an internet connection)
+
+1. Plug in your Cassia router to a network connection using an ethernet cable. The Cassia needs to get both internet _and_ power from the ethernet cable. 
  
+2. On your laptop, connect to Cassia's wifi network.  It's named `cassia-XXYYZZ` where the `XXYYZZ` is the last 3 bytes of it's mac address. The password for the Cassia wifi is the same as the network name, `cassia-XXYYZZ`.
+
+3. Open iTerm and determine the IP that Cassia assigned to your laptop. 
+```
+ifconfig | grep 192
+```
+This should return an address `192.168.40.200`
+_Debug_: It looks like Cassia starts their network IP with `192` so this is a shortcut. If it doesn't work, just use `ifconfig` alone without the `grep`. 
+
+
+4. Find the IP of the router using `nmap` (or by other IP scanner software that can connect MAC addresses with IP addresses on a local network). Run nmap using your the first 3 octets from your ip with a `0` for the last octet to scan all IP's from 1-255.
+```
+nmap -sn 192.168.<update with your value>.0/24
+nmap -sn 192.168.40.0/24
+```
+
+You'll see another host on the network that is not your IP.  Try connecting to that via a browser: e.g. http://192.168.40.1 
+
+5. In your browser, Cassia will ask for your old password (`admin`) and prompt you to define a new password.
+```
+admin
+<your new password>
+<your new password>
+```
+_Debug_: If Cassia asks you to login, you should run a factory reset on the router by pressing the `RESET` button on the bottom of the Cassia router. After you do that, repeat these instructions and you'll now be asked to define a new password.
+
+6. In your browser, Cassia will now ask you to login.
+```
+username = admin
+password = <new password that you just defined>
+```
+
+When you get the initial setup screen (it forces you to change your password - the initial password is 'admin') update the password for the Cassia web interface. 
+
+7. Now that you're logged into the Cassia via the web browser, Configure the Cassia. 
+  * Go to the `Basic` tab 
+  * Change the SSID to `dream-sueno` or `dream-` followed by whatever you're naming the router. Change the `Password` to your project password. Click `Apply`. 
+  * ???Change the `USB Dongle Type` to `Huawei MS2131`.
+  * Go to the `Other` tab. 
+  * Go to the `timezone` section and click `Auto` and then `Apply`. You'll notice that the `Current Time` shows the year as `1970`. Refresh the webpage and you should now have the correct year and time in your timezone. Cassia sets the system time using network `ntp` systems.
+
+8. On your laptop, open iTerm and SSH into the Cassia using the IP of the Cassia router you previously identified (something like `192.168.40.1`), a custom ssh port (20022), and the password `cassia`.     
+```
+ssh -p 20022 cassia@192.168.40.1
+cassia@192.168.40.1's password: cassia
+```
+
+9. You'll need to edit files, so get pico:
+```
+sudo apt-get install nano
+sudo apt-get install pico
+```
+
+10. For simplicity and security, change the password of the `cassia` user on Ubuntu. Note that this default password (`cassia`) is different from the default password (`admin`) for the Cassia router because Ubunto is running on a container inside the Cassia router. 
+```
+passwd
+```
+which should look like this:
+```
+cassia@ubuntu:~$ passwd
+Changing password for cassia.
+(current) UNIX password: cassia
+Enter new UNIX password: <your new password>
+Retype new UNIX password: <your new password> 
+passwd: password updated successfully
+```
+
+9. Verify that the date is correct by running `date`.  You should see today's date.
+```
+cassia@ubuntu:~$ date
+Wed Aug  8 23:29:07 UTC 2018
+```
+
+10. Update the Cassia's `hostname` to something unique (`sueno`) -- we refer to this in the DREAM project as the `Hub ID`. This is especially important because we send Hub ID / hostname to Google Cloud to track which Hubs are operating.  You can keep the `username` as `cassia`. 
+```
+sudo hostname sueno
+```
+
+11. Update your `/etc/hosts` file to reflect this new hostname:
+```
+sudo pico /etc/hosts
+```
+This will open the `hosts` file which contains a line like this:
+```
+127.0.1.1   ubuntu 
+```
+You need to add your new host name
+```
+127.0.1.1   ubuntu sueno
+```
+
+12. Start updating your Ubuntu on Cassia:
+```
+sudo apt-get update
+sudo apt-get upgrade -y
+```
+13. Install git on your Cassia: 
+```
+sudo apt-get git-core
+```
+14. Your Cassia router is now "even with" a Raspberry Pi in the **Prepare components** step. Go to the beginning of **Streamer** and configure the Cassia the same as you'd configure the RasPi.  
+
+#### Pro tips:
+* Be careful to keep Cassia plugged in via Ethernet cable since it needs an internet connection for all the `apt-get`s. 
+* Once the Cassia is up and running, you'll need to get on its wifi (`dream-sueno`) to launch the dream collector.  
+
  
+
+
+----
+
+## Note to self -- addition things to add to Cassia
+
+1. sudo apt-get install git-core 
+2. rename hostname
+3. change timezone on cassia
+4. add notes about putting BigQuery in `secrets/environment`
+5. Test out new SSID
+6. remove "go to the beginning of Streamer" for Cassia and instead copy/paste over relevant parts. 
+  * Note that it's now `scp -P 20022` for port 22
+  * Remove Ruby stuff -- Configurator is on RasPi only
+  * If Cassia complains about `pip`, just ignore it.
+7. Check on Soracom situation -- do I need to tell Cassia that it's a Huawei MS2131 USB stick? 
+8. 
