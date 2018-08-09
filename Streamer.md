@@ -134,9 +134,9 @@ You'll need to enter your unique personal variables into `DREAMassets/secrets/cr
 scp dream-assets-aabb7788ee5f.json pi@sueno.local:~/DREAMassets/secrets
 ```  
 
-2. SSH into your RasPi and navigate to the `DREAMassets/secrets/` folder, rename the environment file and update it with your unique details:
+2. SSH into your RasPi and navigate to the `DREAMassets/secrets/` folder. Make a copy of the example environment file and update it with your unique details:
 ```
-mv environment.example.py environment.py
+cp environment.example.py environment.py
 pico environment.py
 ```
 
@@ -146,7 +146,9 @@ which opens a screen like this:
 SECRETS = {
     'GOOGLE_PROJECT_ID': 'my-google-project-id',
     'GOOGLE_BUCKET': 'my-google-bucket',
-    'GOOGLE_DIRECTORY': 'my-google-bucket-directory',
+    'GOOGLE_DIRECTORY': 'measurements',
+    'GOOGLE_BQ_DATASET': 'dream_assets_dataset',
+    'GOOGLE_BQ_TABLE': 'measurements_table',
     'GOOGLE_CREDENTIALS_JSON_FILE': './secrets/my-google-credentials.json'
 }
 ```
@@ -377,6 +379,9 @@ Now that you've got Streamer working on RasPi with Soracom, you can get it runni
 
 The following is basically a transcription of the Cassia setup documentation [seen here](http://www.cassianetworks.com/wp-content/uploads/2017/10/Cassia-S1000-S1100-X1000-Quick-Start-Guide.pdf) and in the instructional PDF called `3rd Party Application Deployment Instructions` that Cassia emailed us.  
 
+* Be careful to keep Cassia plugged in via Ethernet cable since it needs an internet connection for all the `apt-get`s. Until you're done building the Cassia, you must have an internet connection.
+* Once the Cassia is up and running, you'll need to get on its wifi (`dream-sueno`) to launch the dream collector.  
+
 ### Instructions using an Ethernet cable setup (with an internet connection)
 
 1. Plug in your Cassia router to a network connection using an ethernet cable. The Cassia needs to get both internet _and_ power from the ethernet cable. 
@@ -417,10 +422,10 @@ When you get the initial setup screen (it forces you to change your password - t
 
 7. Now that you're logged into the Cassia via the web browser, Configure the Cassia. 
   * Go to the `Basic` tab 
-  * Change the SSID to `dream-sueno` or `dream-` followed by whatever you're naming the router. Change the `Password` to your project password. Click `Apply`. 
+  * Change the SSID to `dream-sueno` (or `dream-` followed by whatever you're naming the Hub). Change the `Password` to your project password. Click `Apply`. 
   * ???Change the `USB Dongle Type` to `Huawei MS2131`.
   * Go to the `Other` tab. 
-  * Go to the `timezone` section and click `Auto` and then `Apply`. You'll notice that the `Current Time` shows the year as `1970`. Refresh the webpage and you should now have the correct year and time in your timezone. Cassia sets the system time using network `ntp` systems.
+  * Go to the `timezone` section, select `Pacific time` from the drop down, click `Auto` and then `Apply`. Before you click `Apply` the `Current Time` shows the year as `1970`; after you click it'll be up to date. Refresh the webpage and you should now have the correct year and time in your timezone. Cassia sets the system time using network `ntp` systems.
 
 8. On your laptop, open iTerm and SSH into the Cassia using the IP of the Cassia router you previously identified (something like `192.168.40.1`), a custom ssh port (20022), and the password `cassia`.     
 ```
@@ -477,65 +482,107 @@ You need to add your new host name
 sudo apt-get update
 sudo apt-get upgrade -y
 ```
-13. Install git on your Cassia: 
+_Debug:_ Run `update` and `upgrade` one more time to double-check that all packages were installed properly. 
+
+Install git on your Cassia: 
 ```
 sudo apt-get git-core
 ```
-14. Your Cassia router is now "even with" a Raspberry Pi in the **Prepare components** step. Go to the beginning of **Streamer** and configure the Cassia the same as you'd configure the RasPi.  
 
-#### Pro tips:
-* Be careful to keep Cassia plugged in via Ethernet cable since it needs an internet connection for all the `apt-get`s. 
-* Once the Cassia is up and running, you'll need to get on its wifi (`dream-sueno`) to launch the dream collector.  
+Get glib2.0, Google Cloud Storage, Google BigQuery and BLE libraries for Python: 
+```
+sudo apt-get install libglib2.0-dev -y
+sudo pip install google-cloud-storage
+sudo pip install google-cloud-bigquery
+sudo pip install bluepy
+```
+_Debug:_ If Cassia gives an error about the version of PIP ignore it -- don't try to update PIP. 
 
+Get the latest `network-manager` software which we'll use for the cellular connection:   
+```  
+sudo apt-get install network-manager
+```  
+_Debug:_ Note that this script restarts the network service, so it might hang and kick you off the network. We found this happens around the `Processing triggers for systemd (232-25+deb9u4) ...` command which generates the error `packet_write_wait: Connection to fe80::e7ce:b075:8c67:5311%en0 port 22: Broken pipe`.  
+If the script looks like it stalls and you hit the `Enter` key and nothing happens, then you should power cycle the RasPi. When you run that command again, the RasPi should respond that `network-manager` is up to date and not install anything.  
+
+Get the [Bluez](http://www.bluez.org/) package that allows the Raspberry Pi to access its Bluetooth components.  
+```
+sudo apt-get install bluez -y
+```
+
+In the root directory of your Cassia, clone the git the repository:
+```
+cd ~
+git clone https://github.com/DREAMassets-org/DREAMassets.git
+```
  
+:tada: Congrats! You've downloaded all the necessary files from the web.
+
+In a Terminal on your MacBook, navigate to the directory where you stored the JSON with your Google Key (something like `dream-assets-aabb7788ee5f.json`). Copy the JSON to the `DREAMassets/secrets/` folder on your Cassia:  
+```  
+scp -P 20022 dream-assets-aabb7788ee5f.json cassia@192.168.40.1:~/DREAMassets/secrets
+```  
+_Debug:_ Note that this is similar to copying a RasPi with minor changes: You need to use `Port 22` which is the `-P 20022` command. You need to use Cassia's IP address (something like `192.168.40.1`). 
+
+2. SSH into your Cassia and navigate to the `DREAMassets/secrets/` folder. Make a copy of the example environment file and update it with your unique details:
+```
+cp environment.example.py environment.py
+pico environment.py
+```
+
+which opens a screen like this: 
+
+```  
+SECRETS = {
+    'GOOGLE_PROJECT_ID': 'my-google-project-id',
+    'GOOGLE_BUCKET': 'my-google-bucket',
+    'GOOGLE_DIRECTORY': 'measurements',
+    'GOOGLE_BQ_DATASET': 'dream_assets_dataset',
+    'GOOGLE_BQ_TABLE': 'measurements_table',
+    'GOOGLE_CREDENTIALS_JSON_FILE': './secrets/dream-assets-aabb7788ee5f.json'
+}
+```
+
+Use `ctrl-x` to exit Pico and save your changes. 
+
+3. Navigate back to the `DREAMassets/` directory to run the Collector. Start with a quick 15-second test with a bundle size of 10 data packets and print measurements to the console as they are collected (`-v`) : 
+
+```
+cd ~/DREAMassets
+sudo bin/dream_collector.py -t 15 -b 10 -v
+```
+You should get output like: 
+
+```
+{"z_acc": 0.1865234375, "temperature": 71.00226435438944, "timestamp": 1533687870.394777, "hub_id": "sueno", "rssi": -82, "y_acc": -0.97314453125, "x_acc": -0.0380859375, "tag_id": "d5bb5cb30c1c"}
+{"z_acc": 1.04736328125, "temperature": 72.73287806631323, "timestamp": 1533687870.445626, "hub_id": "sueno", "rssi": -65, "y_acc": 0.0107421875, "x_acc": 0.02587890625, "tag_id": "f991fbd40c78"}
+{"z_acc": -1.00390625, "temperature": 73.3528798634199, "timestamp": 1533687870.615783, "hub_id": "sueno", "rssi": -63, "y_acc": 0.02490234375, "x_acc": 0.06591796875, "tag_id": "e24b5296f2b3"}
+{"z_acc": 1.04345703125, "temperature": 72.68974750651451, "timestamp": 1533687870.652996, "hub_id": "sueno", "rssi": -87, "y_acc": 0.02197265625, "x_acc": 0.0390625, "tag_id": "e1756f50ebe2"}
+```
+
+4. On your laptop, go to the Google Cloud Storage Console, navigate to your `dream-assets-bucket` and open the `measurements` folder. Hit `REFRESH BUCKET`. Within about 1 minute you should see data files begin to populate.  
+
+6. In your Google Console, click on a .csv file and open the file, which should look like this:
+
+```
+sueño,D0D7CA18963F,72.71,0.28027,0.99658,0.00781,-61,1532998245
+sueño,E294B4AF9313,76.38,0.01758,0.01318,1.06738,-71,1532998245
+sueño,D5BB5CB30C1C,70.48,-0.04248,-0.97852,0.16357,-69,1532998246
+sueño,D44677E962B0,74.99,0.05225,0.01074,1.03857,-60,1532998246
+```
+The .csv doesn't include headers so if you're trying to interpret the data, here are the headers:  
+
+```
+Hub ID, Tag ID, Temperature (F), X-acceleration (g), Y-acceleration (g), Z-acceleration (g), RSSI, Time (Epoch) 
+```
+
+
+:tada: Congrats! You've built the Collector! Now let's get the Streamer set up to operate for a while.  
 
 
 ----
 
 ## Note to self -- addition things to add to Cassia
 
-1. sudo apt-get install git-core 
-2. rename hostname
-3. change timezone on cassia
-4. add notes about putting BigQuery in `secrets/environment`
-5. Test out new SSID
-6. remove "go to the beginning of Streamer" for Cassia and instead copy/paste over relevant parts. 
-  * Note that it's now `scp -P 20022` for port 22
-  * Remove Ruby stuff -- Configurator is on RasPi only
-  * If Cassia complains about `pip`, just ignore it.
 7. Check on Soracom situation -- do I need to tell Cassia that it's a Huawei MS2131 USB stick? 
-8. Double Check Jon's README -- there's new instructions on BigQuery. What else? 
-9. Note IAM permissions for Google Cloud -- Service Key
-10. Change `mv environment.example.py` to `cp env...` 
-10. Bug! Using `&` on halom2 isn't working :/ i open two SSH terminals to halom2. In one, I run:
-```
-cd ~/DREAMassets
-sudo ./bin/dream_collector.py -b 2000 -v &
-```
-in the other I monitor the program -- when I close the first window, the program closes, even though it's running in the background.
 
-```
-
-pi@halom2:~/DREAMassets/logs $
-pi@halom2:~/DREAMassets/logs $ ps -ef | grep pyt
-pi        2611  2566  0 09:31 pts/1    00:00:00 grep --color=auto pyt
-pi@halom2:~/DREAMassets/logs $ fg
--bash: fg: current: no such job
-pi@halom2:~/DREAMassets/logs $
-pi@halom2:~/DREAMassets/logs $
-pi@halom2:~/DREAMassets/logs $ ps -ef | grep pyt
-root      2648  2644 23 09:32 pts/0    00:00:01 python ./bin/dream_collector.py -b 2000 -v
-root      2649  2648  0 09:32 pts/0    00:00:00 /usr/local/lib/python2.7/dist-packages/bluepy/bluepy-helper 0
-pi        2651  2566  0 09:32 pts/1    00:00:00 grep --color=auto pyt
-pi@halom2:~/DREAMassets/logs $
-pi@halom2:~/DREAMassets/logs $
-pi@halom2:~/DREAMassets/logs $ ps -ef | grep pyt
-root      2648  2644  9 09:32 pts/0    00:00:02 python ./bin/dream_collector.py -b 2000 -v
-root      2649  2648  0 09:32 pts/0    00:00:00 /usr/local/lib/python2.7/dist-packages/bluepy/bluepy-helper 0
-pi        2654  2566  0 09:32 pts/1    00:00:00 grep --color=auto pyt
-pi@halom2:~/DREAMassets/logs $
-pi@halom2:~/DREAMassets/logs $
-pi@halom2:~/DREAMassets/logs $ ps -ef | grep pyt
-pi        2665  2566  0 09:32 pts/1    00:00:00 grep --color=auto pyt
-pi@halom2:~/DREAMassets/logs $
-```
