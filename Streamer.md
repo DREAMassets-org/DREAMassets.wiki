@@ -503,4 +503,5 @@ sudo apt-get git-core
   * Remove Ruby stuff -- Configurator is on RasPi only
   * If Cassia complains about `pip`, just ignore it.
 7. Check on Soracom situation -- do I need to tell Cassia that it's a Huawei MS2131 USB stick? 
-8. 
+8. Double Check Jon's README -- there's new instructions on BigQuery. What else? 
+9. Note IAM permissions for Google Cloud -- Service Key
