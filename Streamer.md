@@ -27,10 +27,11 @@ Get the Ruby gem bundler that allows you to run Ruby on RasPi.
 sudo gem install bundler
 ```
 
-Get glib2.0, Google Cloud and BLE libraries for Python: 
+Get glib2.0, Google Cloud Storage, Google BigQuery and BLE libraries for Python: 
 ```
 sudo apt-get install libglib2.0-dev -y
 sudo pip install google-cloud-storage
+sudo pip install google-cloud-bigquery
 sudo pip install bluepy
 ```
 
@@ -505,3 +506,36 @@ sudo apt-get git-core
 7. Check on Soracom situation -- do I need to tell Cassia that it's a Huawei MS2131 USB stick? 
 8. Double Check Jon's README -- there's new instructions on BigQuery. What else? 
 9. Note IAM permissions for Google Cloud -- Service Key
+10. Change `mv environment.example.py` to `cp env...` 
+10. Bug! Using `&` on halom2 isn't working :/ i open two SSH terminals to halom2. In one, I run:
+```
+cd ~/DREAMassets
+sudo ./bin/dream_collector.py -b 2000 -v &
+```
+in the other I monitor the program -- when I close the first window, the program closes, even though it's running in the background.
+
+```
+
+pi@halom2:~/DREAMassets/logs $
+pi@halom2:~/DREAMassets/logs $ ps -ef | grep pyt
+pi        2611  2566  0 09:31 pts/1    00:00:00 grep --color=auto pyt
+pi@halom2:~/DREAMassets/logs $ fg
+-bash: fg: current: no such job
+pi@halom2:~/DREAMassets/logs $
+pi@halom2:~/DREAMassets/logs $
+pi@halom2:~/DREAMassets/logs $ ps -ef | grep pyt
+root      2648  2644 23 09:32 pts/0    00:00:01 python ./bin/dream_collector.py -b 2000 -v
+root      2649  2648  0 09:32 pts/0    00:00:00 /usr/local/lib/python2.7/dist-packages/bluepy/bluepy-helper 0
+pi        2651  2566  0 09:32 pts/1    00:00:00 grep --color=auto pyt
+pi@halom2:~/DREAMassets/logs $
+pi@halom2:~/DREAMassets/logs $
+pi@halom2:~/DREAMassets/logs $ ps -ef | grep pyt
+root      2648  2644  9 09:32 pts/0    00:00:02 python ./bin/dream_collector.py -b 2000 -v
+root      2649  2648  0 09:32 pts/0    00:00:00 /usr/local/lib/python2.7/dist-packages/bluepy/bluepy-helper 0
+pi        2654  2566  0 09:32 pts/1    00:00:00 grep --color=auto pyt
+pi@halom2:~/DREAMassets/logs $
+pi@halom2:~/DREAMassets/logs $
+pi@halom2:~/DREAMassets/logs $ ps -ef | grep pyt
+pi        2665  2566  0 09:32 pts/1    00:00:00 grep --color=auto pyt
+pi@halom2:~/DREAMassets/logs $
+```

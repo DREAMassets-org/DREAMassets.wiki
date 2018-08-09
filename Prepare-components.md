@@ -76,7 +76,7 @@ sudo apt-get upgrade -y
 ```
 The `update` is like `git fetch` because it checks for differences, but doesn't actually download lots of data. The `upgrage` is like `git pull` because it downloads all of the data you need. This takes a while. :coffee: 
 
-## Cloud 
+## Google Cloud 
 1. Sign up for the free trial of Google Cloud https://cloud.google.com/ 
 2. Validate your ability to store files in Google Cloud Storage by doing the quickstart tutorial:  
 https://console.cloud.google.com/getting-started?tutorial=storage_quickstart  
@@ -89,6 +89,7 @@ where you'll store data. It will take a few minutes before your new project appe
   * Select `Service account key` -- this means that we're putting the key on a device (our Hub) as opposed to giving the key to a human user. 
   * For the `Service account name` enter `dream-rpi-to-cloud-service`.
   * For the `Project role` select `Storage` -> `Storage Admin`. 
+  * For the `Project role` select `Big Query` -> `Admin`. 
   * For the `Cloud Storage Role` select `Admin`. 
   * Click on `Furnish a new private key` and select `JSON`.
   * Click on `SAVE`. 
@@ -108,6 +109,49 @@ Google will automatically download a JSON file (e.g., `DREAM-assets-eeff1d550add
   "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/dream-rpi-to-cloud-service%40dream-assets.iam.gserviceaccount.com"
 }
 ```
+
+4. Setup up Storage and BigQuery with dummy data
+
+* Go to Storage
+* Create a bucket called `dream-assets-bucket`
+* Inside the bucket, create a folder called `measurements`
+* Download the [dummy data file](https://github.com/DREAMassets-org/DREAMassets/blob/master/dream_dummy_data.csv) and drag it into the `measurements` folder. 
+* Next enable the API for BigQuery. First [click here](https://console.cloud.google.com/flows/enableapi?apiid=bigquery) and select your project, `dream-assets-project`.  Google should respond with:
+```
+The API is enabled
+BigQuery API has been enabled.
+Next, to use the API you'll need the right credentials.
+```
+* Click `Go to Credentials`
+* Answer `No, I'm not using them` to the question "Are you planning to use this API with App Engine or Compute Engine?"
+* Click on `What credentials do I need?`
+* Create a new service account. Name it something like `dream-assets-service-account`  
+* Create a service account key and choose `JSON` format
+* This will automatically download the credential JSON file, which you'll need to copy to the `/secrets/` directory on your Hub -- details provided in the **Streamer** section of this tutorial.  
+
+* Navigate to BigQuery 
+* In the left side toolbar under `Resources`, click on your project ID which will be on the top of the list.
+_Debug_: If you don't see your project listed, double check that you've selected the project in the `Select a project` drop-down menu on the top of the screen next to `Google Cloud Platform`. 
+* In the bottom right menu, click on `CREATE DATASET`.
+* Name your dataset something like `dream_assets_dataset` and click on `Create dataset` and wait a few seconds. 
+* In the left side toolbar under `Resources` -> `dream-assets-project` click on `dream_assets_dataset` and then click on `CREATE TABLE` in the bottom right box. 
+* Under `Source data. Create table from:` select `Google Cloud Storage`. Under `Select file from GCS bucket:` enter something like `dream-assets-bucket/measurements/*.csv`. Be sure to change the file format to `CSV`. 
+* Under `Destination table` enter `measurements_table`. 
+* Under `Schema`, choose "Edit as text" and insert the following for the schema: 
+``` 
+hub_id:STRING,tag_id:STRING,temperature:FLOAT,x_accel:FLOAT,y_accel:FLOAT,z_accel:FLOAT,rssi:INTEGER,timestamp:INTEGER 
+```
+* Under `Advanced options` -> `Write Preference`, choose `Overwrite table`. 
+* Click `Create table`. Wait a few seconds for Google to create the table. 
+
+*  In the left side toolbar under `Resources` -> `dream-assets-project` -> `dream_assets_dataset`, click on `measurements_table`
+*  Validate that your table is working with this test query: 
+```
+select count(*) from dream_assets_dataset.measurements_table;
+```
+This query returns a count of rows in the table you just built -- which should be 2 rows. 
+
+:tada: Your Google Cloud is now all set to receive and process data. 
 
 ## Soracom
 1. Setup an account with [Soracom](https://soracom.io/). 
