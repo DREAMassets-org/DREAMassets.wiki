@@ -377,7 +377,7 @@ Congrats :tada: You're now sending data via cell connection. Now you can get the
 
 Now that you've got Streamer working on RasPi with Soracom, you can get it running on a Cassia. 
 
-The following is basically a transcription of the Cassia setup documentation [seen here](http://www.cassianetworks.com/wp-content/uploads/2017/10/Cassia-S1000-S1100-X1000-Quick-Start-Guide.pdf) and in the instructional PDF called `3rd Party Application Deployment Instructions` that Cassia emailed us.  
+The following is basically a transcription of the Cassia [quickstart](http://www.cassianetworks.com/wp-content/uploads/2017/10/Cassia-S1000-S1100-X1000-Quick-Start-Guide.pdf) and [Deployment Instructions](https://www.cassianetworks.com/download/docs/Cassia-3rd_Party_App_Deployment_Instructions_20180703.pdf).  
 
 * Be careful to keep Cassia plugged in via Ethernet cable since it needs an internet connection for all the `apt-get`s. Until you're done building the Cassia, you must have an internet connection.
 * Once the Cassia is up and running, you'll need to get on its wifi (`dream-sueno`) to launch the dream collector.  
@@ -387,6 +387,17 @@ The following is basically a transcription of the Cassia setup documentation [se
 1. Plug in your Cassia router to a network connection using an ethernet cable. The Cassia needs to get both internet _and_ power from the ethernet cable. 
  
 2. On your laptop, connect to Cassia's wifi network.  It's named `cassia-XXYYZZ` where the `XXYYZZ` is the last 3 bytes of it's mac address. The password for the Cassia wifi is the same as the network name, `cassia-XXYYZZ`.
+
+_Debug:_ If you can't connect via wifi, you can also try the terminal. First get your IP
+```
+ifconfig 
+```
+Look for an IP under `wlan0` or `en0`. Something like `inet 10.4.9.52`. Use the first 3 octets to scan for devices on the network and then get the related MAC addresses:
+```
+nmap -sn 10.4.9.0/24 
+arp -a 
+```
+The Cassia's MAC address is written on the bottom of the router, so just search for that address and you'll get the Cassia's IP. 
 
 3. Open iTerm and determine the IP that Cassia assigned to your laptop. 
 ```
