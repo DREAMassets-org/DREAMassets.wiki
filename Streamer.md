@@ -629,13 +629,11 @@ Hub ID, Tag ID, Temperature (F), X-acceleration (g), Y-acceleration (g), Z-accel
 ```  
   sudo date  
 ```
-  * I can run `dream_collector.py` in the background a few ways -- play with this to see what's best
-  * option 1. tack on the `&` and be sure to omit the `-v`.
-  * option 2. run without `&`, then stop the process and move it to the background:
-  ```
-  ctrl-z
-  bg
-  ```
+  * I need to carefully run `dream_collector.py` in the background with `nohup`:  
+```
+sudo nohup ./bin/dream_collector.py -b 10 & 
+exit 
+```
   * Once it's up and running DO NOT JUST CLOSE THE TERMINAL WINDOW
   * I need to exit -- it might have me exit twice just in case since I'm leaving a process running 
   ```
