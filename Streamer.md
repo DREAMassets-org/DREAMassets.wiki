@@ -388,6 +388,8 @@ The following is basically a transcription of the Cassia [quickstart](http://www
  
 2. On your laptop, connect to Cassia's wifi network.  It's named `cassia-XXYYZZ` where the `XXYYZZ` is the last 3 bytes of it's mac address. The password for the Cassia wifi is the same as the network name, `cassia-XXYYZZ`.
 
+_Debug:_ When in doubt, hit the `Factory reset` button on the Cassia -- it's a hidden button in a small hole near the Ethernet cable port.
+
 _Debug:_ If you can't connect via wifi, you can also try the terminal. First get your IP
 ```
 ifconfig 
@@ -395,17 +397,17 @@ ifconfig
 Look for an IP under `wlan0` or `en0`. Something like `inet 10.4.9.52`. Use the first 3 octets to scan for devices on the network and then get the related MAC addresses:
 ```
 nmap -sn 10.4.9.0/24 
-arp -a 
+arp -a | grep cc
 ```
-The Cassia's MAC address is written on the bottom of the router, so just search for that address and you'll get the Cassia's IP. 
+The Cassia's MAC address is written on the bottom of the router, so just search for that address and you'll get the Cassia's IP. It looks like all Cassia MAC addresses start with `cc:` so we're grepping for that to simplify.
 
 3. Open iTerm and determine the IP that Cassia assigned to your laptop. 
 ```
 ifconfig | grep 192
 ```
-This should return an address `192.168.40.200`
-_Debug_: It looks like Cassia starts their network IP with `192` so this is a shortcut. If it doesn't work, just use `ifconfig` alone without the `grep`. 
+This should return an address `192.168.40.200`.   
 
+_Debug_: It looks like Cassia starts their network IP with `192` so this is a shortcut. If it doesn't work, just use `ifconfig` alone without the `grep`.   
 
 4. Find the IP of the router using `nmap` (or by other IP scanner software that can connect MAC addresses with IP addresses on a local network). Run nmap using your the first 3 octets from your ip with a `0` for the last octet to scan all IP's from 1-255.
 ```
@@ -421,7 +423,7 @@ admin
 <your new password>
 <your new password>
 ```
-_Debug_: If Cassia asks you to login, you should run a factory reset on the router by pressing the `RESET` button on the bottom of the Cassia router. After you do that, repeat these instructions and you'll now be asked to define a new password.
+_Debug_: If Cassia asks you to login instead of changing your password, you should run a factory reset on the router by pressing the `RESET` button on the bottom of the Cassia router. After you do that, repeat these instructions and you'll now be asked to define a new password.
 
 6. In your browser, Cassia will now ask you to login.
 ```
@@ -433,10 +435,11 @@ When you get the initial setup screen (it forces you to change your password - t
 
 7. Now that you're logged into the Cassia via the web browser, Configure the Cassia. 
   * Go to the `Basic` tab 
-  * Change the SSID to `dream-sueno` (or `dream-` followed by whatever you're naming the Hub). Change the `Password` to your project password. Click `Apply`. 
+  * Change the SSID to `dream-sueno` (or `dream-` followed by whatever you're naming the Hub). Change the `Password` to your project password. Click `Apply`.  
+  * Wait for a minute while the SSID resets and get on the new wifi network with the SSID you just defined (e.g., `dream-sueno`). 
   * ???Change the `USB Dongle Type` to `Huawei MS2131`.
   * Go to the `Other` tab. 
-  * Go to the `timezone` section, select `Pacific time` from the drop down, click `Auto` and then `Apply`. Before you click `Apply` the `Current Time` shows the year as `1970`; after you click it'll be up to date. Refresh the webpage and you should now have the correct year and time in your timezone. Cassia sets the system time using network `ntp` systems.
+  * Go to the `timezone` section and notice that the `Current Time` shows the year as `1970` -- this is a problem. Select `Pacific time` from the drop down, click `Auto` and then `Apply`. Refresh the webpage and you should now have the correct year and time in your timezone. Cassia sets the system time using network `ntp` systems.
 
 8. On your laptop, open iTerm and SSH into the Cassia using the IP of the Cassia router you previously identified (something like `192.168.40.1`), a custom ssh port (20022), and the password `cassia`.     
 ```
@@ -447,6 +450,9 @@ cassia@192.168.40.1's password: cassia
 9. You'll need to edit files, so get pico:
 ```
 sudo apt-get install nano
+```
+When you're asked for a password, again use `cassia`. 
+```
 sudo apt-get install pico
 ```
 
@@ -497,14 +503,20 @@ _Debug:_ Run `update` and `upgrade` one more time to double-check that all packa
 
 Install git on your Cassia: 
 ```
-sudo apt-get git-core
+sudo apt-get install git-core
 ```
 
 Get glib2.0, Google Cloud Storage, Google BigQuery and BLE libraries for Python: 
 ```
 sudo apt-get install libglib2.0-dev -y
+```
+```
 sudo pip install google-cloud-storage
+```
+```
 sudo pip install google-cloud-bigquery
+```
+```
 sudo pip install bluepy
 ```
 _Debug:_ If Cassia gives an error about the version of PIP ignore it -- don't try to update PIP. 
@@ -520,6 +532,11 @@ Get the [Bluez](http://www.bluez.org/) package that allows the Raspberry Pi to a
 ```
 sudo apt-get install bluez -y
 ```
+
+Get `traceroute` for debugging
+```
+sudo apt-get install traceroute
+```  
 
 In the root directory of your Cassia, clone the git the repository:
 ```
@@ -560,8 +577,10 @@ Use `ctrl-x` to exit Pico and save your changes.
 
 ```
 cd ~/DREAMassets
-sudo bin/dream_collector.py -t 15 -b 10 -v
+sudo bin/dream_collector.py  -b 10 -v
 ```
+_Debug_: We used to include the term `-t 15` to timeout after 15 seconds but that made it difficult to debug. Instead, we're just using `ctrl-c` to stop the program and it works much better. 
+
 You should get output like: 
 
 ```
@@ -588,12 +607,40 @@ Hub ID, Tag ID, Temperature (F), X-acceleration (g), Y-acceleration (g), Z-accel
 ```
 
 
-:tada: Congrats! You've built the Collector! Now let's get the Streamer set up to operate for a while.  
+:tada: Congrats! You've built the Collector! Now let's get the Streamer set up to operate for a while using Soracom cellular connectivity. 
 
+* On cassia browser website http://192.168.40.1/#/basic add USB dongle info:
+```
+ apn soracom.io 
+ user sora 
+ password sora
+```
+* Restart Ubuntu container unsing cassia browser website http://192.168.40.1/#/container
+* Click `Stop` wait a little while then click `Run`. 
 
 ----
 
 ## Note to self -- addition things to add to Cassia
 
-7. Check on Soracom situation -- do I need to tell Cassia that it's a Huawei MS2131 USB stick? 
-
+* For Soracom I must tell Cassia that it's a Huawei MS2131 USB stick with [APN info](https://dev.soracom.io/en/start/begin_soracom/#apn) and set `Connection Priority` to `3G/4G`.  Per Jon's diagram -- from Ubuntu's perspective the only internet is `eth0` the "ethernet cable" because it's a container. But Cassia's browser terminal is choosing to "connect" Ubuntu's `eth0` to ethernet, wifi, or cell -- whatever we choose.
+* Ubuntus is VERY PARTICULAR about how we launch and exit `dream_collector.py`
+  * I must use `sudo`
+  * Ubuntu often asks me to enter the `sudo` password if I haven't logged in for a while. As a work around, start by checking the date since it's innocuous so Ubunto can ask me for my pw without consequences:
+```  
+  sudo date  
+```
+  * I can run `dream_collector.py` in the background a few ways -- play with this to see what's best
+  * option 1. tack on the `&` and be sure to omit the `-v`.
+  * option 2. run without `&`, then stop the process and move it to the background:
+  ```
+  ctrl-z
+  bg
+  ```
+  * Once it's up and running DO NOT JUST CLOSE THE TERMINAL WINDOW
+  * I need to exit -- it might have me exit twice just in case since I'm leaving a process running 
+  ```
+  exit
+  exit
+  ```
+  * Note that we had lots of problems with launching `dream_collector.py` multiple times. One issue was that Mike tried launching it in the background (`sudo dream_collector.py -b100 &`) which prevented me from seeing that Ubuntu wanted my password. So then when we tried running it again, we launched the program twice! 
+  *  
