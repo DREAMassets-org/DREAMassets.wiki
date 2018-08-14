@@ -32,7 +32,7 @@ Get the Ruby gem bundler that allows you to run Ruby on RasPi.
 sudo gem install bundler
 ```
 
-Get glib2.0, Google Cloud Storage, Google BigQuery and BLE libraries for Python: 
+Get glib2.0, Google Cloud Storage, Google BigQuery, BLE, and daemon libraries for Python: 
 ```
 sudo apt-get install libglib2.0-dev -y
 ```
@@ -44,6 +44,9 @@ sudo pip install google-cloud-bigquery
 ```
 ```
 sudo pip install bluepy
+```
+```
+sudo pip install python-daemon
 ```
 
 Get the latest `network-manager` software which we'll use for the cellular connection:   
@@ -170,7 +173,7 @@ Use `ctrl-x` to exit Pico and save your changes.
 
 ```
 cd ~/DREAMassets
-sudo bin/dream_collector.py -t 15 -b 10 -v
+sudo bin/dream_collector.py -b 10 -v
 ```
 You should get output like: 
 
