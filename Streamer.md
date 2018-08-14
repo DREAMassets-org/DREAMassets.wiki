@@ -19,7 +19,7 @@ sudo apt-get install screen -y
 
 Get the `tcpdump` app for debugging
 ```
-sudo apt-get install tcpdump
+sudo apt-get install tcpdump -y
 ```
 
 Install C libraries since the ruby libraries are counting on these C libraries being present.
@@ -51,7 +51,7 @@ sudo pip install python-daemon
 
 Get the latest `network-manager` software which we'll use for the cellular connection:   
 ```  
-sudo apt-get install network-manager
+sudo apt-get install network-manager -y
 ```  
 _Debug:_ Note that this script restarts the network service, so it might hang and kick you off the network. We found this happens around the `Processing triggers for systemd (232-25+deb9u4) ...` command which generates the error `packet_write_wait: Connection to fe80::e7ce:b075:8c67:5311%en0 port 22: Broken pipe`.  
 If the script looks like it stalls and you hit the `Enter` key and nothing happens, then you should power cycle the RasPi. When you run that command again, the RasPi should respond that `network-manager` is up to date and not install anything.  
