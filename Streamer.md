@@ -17,6 +17,11 @@ Get the [screen](https://www.tecmint.com/screen-command-examples-to-manage-linux
 sudo apt-get install screen -y
 ```
 
+Get the `tcpdump` app for debugging
+```
+sudo apt-get install tcpdump
+```
+
 Install C libraries since the ruby libraries are counting on these C libraries being present.
 ```
 sudo apt-get install libncurses5-dev libncursesw5-dev ruby-dev -y
@@ -30,8 +35,14 @@ sudo gem install bundler
 Get glib2.0, Google Cloud Storage, Google BigQuery and BLE libraries for Python: 
 ```
 sudo apt-get install libglib2.0-dev -y
+```
+```
 sudo pip install google-cloud-storage
+```
+```
 sudo pip install google-cloud-bigquery
+```
+```
 sudo pip install bluepy
 ```
 
