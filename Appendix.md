@@ -24,16 +24,16 @@ Here are the commands we used
 * `git checkout [branch]` switch to a branch 
 * `git push -u origin [new branch name]` tell Github in the cloud about my new local branch 
 * `git branch -d [new branch name` when I'm finished with my branch, I can delete it locally. Using `-d` is a safe delete -- Git checks whether I've merged my changes into the master. If not, it won't delete in case I've made a mistake. If I want to throw away a branch without merging changes, then I need to use `-D` to force the delete. 
+* `git checkout -- .` to discard unstaged changes, i.e., if I change/delete a file and want to "undo" that change, this is the command to use. 
 
 ## Google Cloud
-* The command to count files and give the size of all files in a project:   
-```
-gsutil ls -lR gs://dream-assets-project/ | tail -n 1
-```
-* The command to switch between Google projects:   
-```
-gcloud config set project dream-assets-project-2 
-```
+* `gsutil ls -lR gs://dream-assets-project/ | tail -n 1` is the command to count files and give the size of all files in a bucket. Start by running `gsutil ls` to see all the buckets in the project, then pick the bucket (`gs://...`) you're interested in.     
+* `gcloud config set project dream-assets-project-2` is the command to switch between Google projects:   
+* `gcloud --help` is the command to get help on how to use commands Google Cloud. Exit with `q`. 
+*  `gcloud config configurations list` is the command to check the [default configuration](https://cloud.google.com/sdk/docs/configurations)
+*  `gcloud config set project [PROJECT]` is the command to change the local CLI project 
+*  
+
 
 
 ## Unix and Raspberry Pi
