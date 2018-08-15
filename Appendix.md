@@ -10,7 +10,7 @@ This will show the last 10 rows of the log file.  The `-f` means that if more ro
 
 ## Github 
 Here are the commands we used
-* `git lola` visually display the tree to see branches. Exit by typing `q`. Scroll up and down with the keyboard only -- mouse breaks it. 
+* `git lola` visually display the tree to see branches. Exit by typing `q`. Scroll up and down with the keyboard only -- mouse breaks it. Note that [this is special](http://blog.kfish.org/2010/04/git-lola.html).
 * `HEAD ->` is where my local remote repo is pointed. 
 * `origin/master` is where the repo is in the Github cloud
 * `git fetch` check for changes between the local and the origin
@@ -18,6 +18,7 @@ Here are the commands we used
 * `git status` display differences (make sure to `git fetch` first)
 * `git add .` adds changed files for staging
 * `git commit -m "meaningful message here"` commits the staged files
+* `git commit -a -m "meaningful message here"` adds AND commits the staged files
 * `git push` uploads my changed files from my remote to the origin
 * `git branch` see my git branches
 * `git branch [new branch name]` create a new branch for my changes 
@@ -59,8 +60,8 @@ update_config=1
 country=US
 
 network={
-        ssid="Carbon Five Guest"
-        psk="one-two-three"
+        ssid="Wifi_network_name_here"
+        psk="wifi_password_here"
         key_mgmt=WPA-PSK
 }  
 ```  
@@ -92,7 +93,7 @@ _Debug_: Note that some WiFi networks (especially Guest networks) forbid machine
 * Use `traceroute www.whatsmyip.com` to see the route a machine's packets are taking. Soracom uses AWS so if the machine is on Soracom cell, you'll see that the first hop is `amazonaws.com`. 
 * Use `nmap -sn 192.168.40.0/24` to find devices on the local network. You'll first need to run `ifconfig | grep inet` to find the router address. Then you need to rip off the last octect (`1st.2nd.3rd.last`) and replace it with `.0/24`. 
 * After you've run `nmap` you can use `arp -a` to get the map of IP address to MAC address. If you know the MAC address you're looking for, use `arp -a | grep [part of MAC address]`.
-* Use `ping 192.168.X.Y` to validate whether my laptop is on the same local network as a RasPi/Cassia. I can use `ping sueno.local` as a shortcut, but the local router sometimes changes the mapping (from `sueno=192.168.X.Y` to `sueno=192.168.X.z`) which is why using `ifconfig` to get the IP address is the most reliable. 
+* Use `ping 192.168.X.Y` to validate whether my laptop is on the same local network as a RasPi/Cassia. I can use `ping sueno.local` as a shortcut, but the local router sometimes changes the mapping (from `sueno=192.168.X.*Y*` to `sueno=192.168.X.*z*`) which is why using `ifconfig` to get the IP address is the most reliable. 
 * Use `ssh pi@192.168.X.Y` to shell into a machine as user `pi` (for simplicity, users are always `pi` or `cassia`). A shorthand version is `ssh pi@sueno.local` but that's less reliable. 
 _Debug:_ Cassia uses port 22 so the proper command is `ssh -p 20022 cassia@192.168.X.Y` 
 * Use `sudo apt-get install [command]` to get commands/programs. This is suuuper useful. 
