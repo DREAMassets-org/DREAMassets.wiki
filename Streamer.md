@@ -552,6 +552,10 @@ Get `traceroute` for debugging
 sudo apt-get install traceroute
 ```  
 
+```
+sudo pip install python-daemon
+```
+
 In the root directory of your Cassia, clone the git the repository:
 ```
 cd ~
@@ -655,4 +659,7 @@ exit
   exit
   ```
   * Note that we had lots of problems with launching `dream_collector.py` multiple times. One issue was that Mike tried launching it in the background (`sudo dream_collector.py -b100 &`) which prevented me from seeing that Ubuntu wanted my password. So then when we tried running it again, we launched the program twice! 
-  *  
+  *  Never use `&` with Cassia
+  *  When I switch Cassia to Soracom, I can still SSH into the Cassia as long as it's connected via Ethernet cable to the local network. I need to re-run `nmap` and then `arp -a` to get Cassia's new IP address. 
+  *  `route -n` works with RasPi only. It fails with Cassia since we're communicating with an Ubuntu container that only ever sees `eth0`.  In Cassia's dashboard, we determine what goes into `eth0`: `wired` (ethernet cable), `wireless`, or `3G/4G` (USB cell).
+  *  with cassia, the first thing to do is always `sudo date` 

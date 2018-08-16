@@ -129,6 +129,7 @@ _Debug:_ Sometimes the laptop has trouble finding the Unix machine on the networ
 *  Use `date` to get the date and time 
 *  Use `hostname` to get the machine's name
 *  Use `sudo hostname <new name>` to change the hostname. _Debug:_ You'll also need to update the `hosts` file using `sudo pico /etc/hosts`. 
+*  Unix uses lots of network terms that apply to this project: `ppp0` and `wwlan0` are Soracom cell. `wlan0` is wifi. 
 
 
 ## Secrets
