@@ -37,10 +37,7 @@ Get glib2.0, Google Cloud Storage, Google BigQuery, BLE, and daemon libraries fo
 sudo apt-get install libglib2.0-dev -y
 ```
 ```
-sudo pip install google-cloud-storage
-```
-```
-sudo pip install google-cloud-bigquery
+sudo pip install google-cloud-storage google-cloud-bigquery
 ```
 ```
 sudo pip install bluepy
