@@ -68,11 +68,14 @@ cd ~
 git clone https://github.com/DREAMassets-org/DREAMassets.git
 ```
 
+
 Go into the `DREAMassets/` directory and install the ruby gems: 
 ```
 cd ~/DREAMassets
 bundle install 
 ```
+_Debug_: If you're having trouble installing or updating git, do a `sudo reboot` -- you're probably experiencing a network error due to `network-manager`. 
+
 ### Congrats! :tada: You've installed all the libraries and packages for the DREAM project
 At this point you can start running commands. You'll have a directory called `DREAMassets/` with the contents of the github repo. The files in the `/bin/` folder are executable binaries, which rely upon the files in the `/lib/` and `/secrets/` folders. Here's how the binaries work:  
 * **Scanner** is a unix bash script, `tag_scanner.sh`, that runs Bluez commands `hcitool` and `hcidump`. For each BLE advertising packet Scanner outputs a JSON with a `timestamp` and `data packet`.  
