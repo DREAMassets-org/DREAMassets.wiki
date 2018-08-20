@@ -173,8 +173,10 @@ Use `ctrl-x` to exit Pico and save your changes.
 
 ```
 cd ~/DREAMassets
-sudo bin/dream_collector.py -b 10 -v
+sudo bin/dream_collector.py -b 150 -v
 ```
+_Debug_: If the bundle size is too small (less than 100?), then the system fails during the initial 10second scan.
+
 You should get output like: 
 
 ```
