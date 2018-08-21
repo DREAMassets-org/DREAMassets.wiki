@@ -393,10 +393,15 @@ Congrats :tada: You're now sending data via cell connection. Now you can get the
 
 Now that you've got Streamer working on RasPi with Soracom, you can get it running on a Cassia. 
 
-The following is basically a transcription of the Cassia [quickstart](http://www.cassianetworks.com/wp-content/uploads/2017/10/Cassia-S1000-S1100-X1000-Quick-Start-Guide.pdf) and [Deployment Instructions](https://www.cassianetworks.com/download/docs/Cassia-3rd_Party_App_Deployment_Instructions_20180703.pdf).  
+The following is basically a transcription of the Cassia  [Deployment Instructions](https://www.cassianetworks.com/download/docs/Cassia-3rd_Party_App_Deployment_Instructions_20180703.pdf) and [wiki](https://github.com/CassiaNetworks/iot-platform/wiki).  
 
 * Be careful to keep Cassia plugged in via Ethernet cable since it needs an internet connection for all the `apt-get`s. Until you're done building the Cassia, you must have an internet connection.
 * Once the Cassia is up and running, you'll need to get on its wifi (`dream-sueno`) to launch the dream collector.  
+
+* It's important to recognize that you're working with both the Cassia router and the Ubuntu container _inside_ the router. Three sets of logins:  
+  * Cassia's wifi:
+  * Cassia's router:
+  * Cassia's ubuntu container: 
 
 ### Instructions using an Ethernet cable setup (with an internet connection)
 
@@ -463,7 +468,15 @@ ssh -p 20022 cassia@192.168.40.1
 cassia@192.168.40.1's password: cassia
 ```
 
-9. You'll need to edit files, so get pico:
+9. Get ready to edit files. As a sanity check, get the time and date:
+```
+date
+```
+now use `sudo` to satisfy Cassia's requirement to enter your password
+```
+sudo date
+```
+Now you're ready to get pico:
 ```
 sudo apt-get install nano
 ```
@@ -486,11 +499,8 @@ Retype new UNIX password: <your new password>
 passwd: password updated successfully
 ```
 
-9. Verify that the date is correct by running `date`.  You should see today's date.
-```
-cassia@ubuntu:~$ date
-Wed Aug  8 23:29:07 UTC 2018
-```
+
+## Remove everything about hostname -- we're just using the environment.py file
 
 10. Update the Cassia's `hostname` to something unique (`sueno`) -- we refer to this in the DREAM project as the `Hub ID`. This is especially important because we send Hub ID / hostname to Google Cloud to track which Hubs are operating.  You can keep the `username` as `cassia`. 
 ```
@@ -519,7 +529,7 @@ _Debug:_ Run `update` and `upgrade` one more time to double-check that all packa
 
 Install git on your Cassia: 
 ```
-sudo apt-get install git-core
+sudo apt-get install git-core -y
 ```
 
 Get glib2.0, Google Cloud Storage, Google BigQuery and BLE libraries for Python: 
@@ -527,10 +537,7 @@ Get glib2.0, Google Cloud Storage, Google BigQuery and BLE libraries for Python:
 sudo apt-get install libglib2.0-dev -y
 ```
 ```
-sudo pip install google-cloud-storage
-```
-```
-sudo pip install google-cloud-bigquery
+sudo pip install google-cloud-storage google-cloud-bigquery
 ```
 ```
 sudo pip install bluepy
@@ -539,7 +546,7 @@ _Debug:_ If Cassia gives an error about the version of PIP ignore it -- don't tr
 
 Get the latest `network-manager` software which we'll use for the cellular connection:   
 ```  
-sudo apt-get install network-manager
+sudo apt-get install network-manager -y
 ```  
 _Debug:_ Note that this script restarts the network service, so it might hang and kick you off the network. We found this happens around the `Processing triggers for systemd (232-25+deb9u4) ...` command which generates the error `packet_write_wait: Connection to fe80::e7ce:b075:8c67:5311%en0 port 22: Broken pipe`.  
 If the script looks like it stalls and you hit the `Enter` key and nothing happens, then you should power cycle the RasPi. When you run that command again, the RasPi should respond that `network-manager` is up to date and not install anything.  
