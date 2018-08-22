@@ -462,6 +462,8 @@ When you get the initial setup screen (it forces you to change your password - t
   * Go to the `Other` tab. 
   * Go to the `timezone` section and notice that the `Current Time` shows the year as `1970` -- this is a problem. Select `Pacific time` from the drop down, click `Auto` and then `Apply`. Refresh the webpage and you should now have the correct year and time in your timezone. Cassia sets the system time using network `ntp` systems.
 
+_Debug_: If the time doesn't set, you might not have connection to the internet. One way to check this is by issuing `ping fast.com` once you've SSH'd into the Cassia router. I had a problem where there ethernet cable wasn't fully plugged in.   
+
 8. On your laptop, open iTerm and SSH into the Cassia using the IP of the Cassia router you previously identified (something like `192.168.40.1`), a custom ssh port (20022), and the password `cassia`.     
 ```
 ssh -p 20022 cassia@192.168.40.1
