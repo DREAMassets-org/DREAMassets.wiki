@@ -6,9 +6,10 @@ The purpose of **Streamer** is to send data from Fujitsu BLE beacon **Tags** via
 By this point, you need to have set up the components of the DREAM Project per the instructions in `Prepare componenets`.  From your laptop, SSH into your Hub (Raspberry Pi) using the command `ssh pi@sueño.local` where you've replaced `sueño` with your unique Hub name. 
 
 ## Install Raspberry Pi packages
-The DREAM Assets project uses extra packages for the Raspberry Pi, in addition to the default upgrade.  First, re-install the default packages again to ensure they're installed correctly. (This will go very quickly, if it was successful the first time).   
+The DREAM Assets project uses extra packages for the Raspberry Pi, in addition to the default upgrade.  First, re-install the default packages again to ensure they're installed correctly. (This will go very quickly, if it was successful the first time).   Disable Wolfram since it's ridiculously slow to load (less than 100kb/sec) and not used in this project. 
 ```
 sudo apt-get update  
+sudo apt-mark hold wolfram-engine
 sudo apt-get upgrade -y
 ```
 
