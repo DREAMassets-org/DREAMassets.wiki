@@ -674,3 +674,4 @@ exit
   *  When I switch Cassia to Soracom, I can still SSH into the Cassia as long as it's connected via Ethernet cable to the local network. I need to re-run `nmap` and then `arp -a` to get Cassia's new IP address. 
   *  `route -n` works with RasPi only. It fails with Cassia since we're communicating with an Ubuntu container that only ever sees `eth0`.  In Cassia's dashboard, we determine what goes into `eth0`: `wired` (ethernet cable), `wireless`, or `3G/4G` (USB cell).
   *  with cassia, the first thing to do is always `sudo date` 
+  *  Add _debug_ note for the error `Failed to execute mgmt cmd 'le on'` since it's happened a few times.

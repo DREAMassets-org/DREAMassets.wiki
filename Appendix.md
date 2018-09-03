@@ -45,7 +45,11 @@ Useful commands:
 
 * `raspi-config` loads the configuration menu where I can toggle between a GUI and CLI on start.   
 * I got the RasPi NOOBS setup from [here](https://www.raspberrypi.org/help/noobs-setup/2/) and the SD Card interface from [here](https://www.sdcard.org/downloads/formatter_4/eula_mac/index.html). NOOBS is more than 1GB so it takes hours to download :/ 
-* I can control wifi networks and even use my phone as a wifi hotspot to make a bridge between my laptop and the RasPi. Here's the file on the RasPi that controls Wifi:
+* I must be careful when playing with wifi networks -- I tried editing the `wpa_supplicant.conf` file directly and it broke my setup :/ I couldn't get back on wifi. The best way to add a wifi network is: 
+```  
+raspi-config  
+```
+*  Here's the file on the RasPi that controls Wifi:
 
 ```
 cd /etc/wpa_supplicant
@@ -68,6 +72,7 @@ network={
 
 _Debug_: Note that some WiFi networks (especially Guest networks) forbid machines on the same local network from interacting, for security reasons. 
 
+* I can create my own local wifi hotspot with my phone. I can configure the [network name](https://support.apple.com/en-ca/HT201997) to be unique. 
 
 ## Unix 
 * Use `history` to see a list of all the commands I executed
